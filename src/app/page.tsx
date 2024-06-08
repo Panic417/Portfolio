@@ -1,18 +1,24 @@
-import Colours from '@/colours';
+import Colours from '@/design/Colours';
+import Line from '@/Components/UI/Line';
+import Text from '@/Components/UI/Text';
+import Topbar from '@/Components/PageSections/Topbar';
+import Hero from '@/Components/PageSections/Hero';
 
 export default function Home() {
   return (
     <main
       style={{
         backgroundColor: Colours.backgroundPrimary,
-        height: '100vh',
-        width: '100vw'
+        height: '100%',
+        width: '100%'
       }}>
-      <div style={{ padding: '0px 128px' }}>
-        <div>
-          <div>test</div>
+      <>
+        <div style={{ padding: '0px 128px' }}>
+          <Topbar />
+          <Line colour={Colours.grey} />
         </div>
-      </div>
+        <Hero />
+      </>
     </main>
   );
 }
