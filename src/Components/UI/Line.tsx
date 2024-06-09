@@ -1,4 +1,4 @@
-import Colours from '../../design/Colours';
+import Colours from '../../Design/Colours';
 
 interface Props {
   colour: string;

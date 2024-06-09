@@ -1,0 +1,45 @@
+/* PersonalInformation.module.css */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.headingText {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+}
+
+.paragraphContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.paragraph {
+  padding: 0 24px;
+}
+
+.talkContainer {
+  display: flex;
+  gap: 16px;
+  padding: 0 24px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .paragraph {
+    padding: 0 12px;
+  }
+
+  .talkContainer {
+    padding: 0 12px;
+  }
+}

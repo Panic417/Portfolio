@@ -1,0 +1,32 @@
+/* Hero.module.css */
+
+.heroContainer {
+  padding: 64px 128px 128px 128px;
+}
+
+.innerContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  align-items: center;
+}
+
+.contentContainer {
+  display: flex;
+  gap: 128px;
+  padding: 0px 128px;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .heroContainer {
+    padding: 32px 16px 64px 16px;
+  }
+
+  .contentContainer {
+    flex-direction: column;
+    gap: 32px;
+    padding: 0px 16px;
+    width: fit-content;
+  }
+}

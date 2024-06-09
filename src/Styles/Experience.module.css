@@ -1,0 +1,30 @@
+/* Experience.module.css */
+
+.experienceContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 48px 32px;
+  border-radius: 80px;
+  background-color: var(--backgroundSecondary);
+  width: fit-content;
+  height: fit-content;
+}
+
+.experienceItem {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.textColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .experienceContainer {
+    padding: 24px 16px;
+    border-radius: 40px;
+  }
+}

@@ -1,4 +1,4 @@
-import { FontStyles, FontStyleVariant } from '@/design/FontStyles'; // Adjust the path if necessary
+import { FontStyles, FontStyleVariant } from '@/Design/FontStyles'; // Adjust the path if necessary
 import { CSSProperties, ReactNode } from 'react';
 
 interface Props {
