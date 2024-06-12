@@ -2,9 +2,9 @@
 
 import Icon from '@/Components/UI/Icon';
 import Text from '@/Components/UI/Text';
-import Colours from '@/Design/Colours';
 import Tag from '@/Components/UI/Tag';
 import Button from './Button';
+import styles from '@/Styles/ProfileCard.module.css';
 
 const downloadCV = () => {
   const link = document.createElement('a');
@@ -21,84 +21,39 @@ const Tags: string[] = ['HTML', 'CSS', 'TYPESCRIPT', 'TEST'];
 
 export default function ProfileCard() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '32px',
-        alignItems: 'center',
-        borderWidth: '4px',
-        borderColor: Colours.white,
-        borderRadius: '160px 0px',
-        padding: '24px',
-        minWidth: '320px'
-      }}>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
-          alignItems: 'center'
-        }}>
-        <div
-          style={{
-            borderWidth: '1px',
-            borderColor: Colours.brandPrimary,
-            borderRadius: '64px',
-            height: '96px',
-            width: '96px',
-            overflow: 'hidden'
-          }}>
-          <img
-            src={profileImage}
-            alt="Profile Image"
-            style={{ height: '100%', width: '100%', objectFit: 'cover' }}
-          />
+    <div className={styles.profileCard}>
+      <div className={styles.profileInfo}>
+        <div className={styles.profileImageContainer}>
+          <img src={profileImage} alt="Profile Image" className={styles.profileImage} />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div className={styles.textCenter}>
           <Text variant="Logo-M">Jez</Text>
           <Text variant="Code-M">Developer</Text>
         </div>
       </div>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px'
-        }}>
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-          <Icon variant="email" />
+      <div className={styles.contactInfo}>
+        <div className={styles.contactItem}>
+          <Icon variant="email" style={{ fill: 'var(--brand-primary)' }} />
           <Text variant="Code-M">jezryoung669@gmail.com</Text>
         </div>
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-          <Icon variant="location" />
+        <div className={styles.contactItem}>
+          <Icon variant="location" style={{ fill: 'var(--brand-primary)' }} />
           <Text variant="Code-M">United Kingdom</Text>
         </div>
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-          <Icon variant="briefcase" />
+        <div className={styles.contactItem}>
+          <Icon variant="briefcase" style={{ fill: 'var(--brand-primary)' }} />
           <Text variant="Code-M">Full-time</Text>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+        <div className={styles.tagsContainer}>
           {Tags.map((tag, index) => (
             <Tag key={index}>{tag}</Tag>
           ))}
         </div>
-        <Button
-          onClick={downloadCV}
-          style={{
-            cursor: 'pointer',
-            display: 'flex',
-            gap: '16px',
-            padding: '16px 32px',
-            backgroundColor: Colours.white,
-            borderRadius: '32px',
-            alignItems: 'center',
-            width: 'fit-content'
-          }}>
-          <Text variant="Button-U" style={{ color: Colours.backgroundPrimary }}>
+        <Button onClick={downloadCV} className={styles.button}>
+          <Text variant="Button-U" className={styles.buttonText}>
             Download CV
           </Text>
-          <Icon variant="download" />
+          <Icon variant="download" className={styles.buttonIcon} />
         </Button>
       </div>
     </div>

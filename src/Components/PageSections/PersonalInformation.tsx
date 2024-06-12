@@ -1,6 +1,5 @@
 'use client';
 
-import Colours from '@/Design/Colours';
 import Text from '@/Components/UI/Text';
 import Icon from '@/Components/UI/Icon';
 import Button from '@/Components/UI/Button';
@@ -11,47 +10,39 @@ export default function PersonalInformation() {
     <div>
       <div className={styles.container}>
         <div>
-          <Text variant="Code-M" style={{ color: Colours.brandSecondary }}>
+          <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
             {'<h1>'}
           </Text>
           <div className={styles.headingText}>
-            <Text variant="H1-U" style={{ color: Colours.white }}>
-              Hey
-            </Text>
+            <Text variant="H1-U">Hey</Text>
             <div>
-              <Text variant="H1-U" style={{ color: Colours.white }}>
-                I'm{' '}
-              </Text>
-              <Text variant="H1-U" style={{ color: Colours.brandPrimary }}>
+              <Text variant="H1-U">I'm </Text>
+              <Text variant="H1-U" style={{ color: 'var(--brand-primary)' }}>
                 Jez
               </Text>
-              <Text variant="H1-U" style={{ color: Colours.white }}>
-                ,
-              </Text>
+              <Text variant="H1-U">,</Text>
             </div>
-            <Text variant="H1-U" style={{ color: Colours.white }}>
-              Developer
-            </Text>
+            <Text variant="H1-U">Developer</Text>
           </div>
-          <Text variant="Code-M" style={{ color: Colours.brandSecondary }}>
+          <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
             {'</h1>'}
           </Text>
         </div>
         <div className={styles.paragraphContainer}>
-          <Text variant="Paragraph-M" style={{ color: Colours.brandSecondary }}>
+          <Text variant="Paragraph-M" style={{ color: 'var(--brand-secondary)' }}>
             {'<p>'}
           </Text>
           <div className={styles.paragraph}>
-            <Text variant="Paragraph-M" style={{ color: Colours.white }}>
+            <Text variant="Paragraph-M">
               I help business grow by crafting amazing web experiences. If you're looking for a
               developer that likes to get stuff done
             </Text>
           </div>
-          <Text variant="Paragraph-M" style={{ color: Colours.brandSecondary }}>
+          <Text variant="Paragraph-M" style={{ color: 'var(--brand-secondary)' }}>
             {'</p>'}
           </Text>
           <div className={styles.talkContainer}>
-            <Text variant="H2-M" style={{ color: Colours.brandPrimary }}>
+            <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
               {"Let's Talk"}
             </Text>
             <Button
@@ -60,7 +51,7 @@ export default function PersonalInformation() {
               }}
               style={{
                 cursor: 'pointer',
-                backgroundColor: Colours.grey,
+                backgroundColor: 'var(--grey)',
                 borderRadius: '40px',
                 padding: '8px'
               }}>

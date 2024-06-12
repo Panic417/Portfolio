@@ -4,6 +4,6 @@ interface Props {
   colour: string;
 }
 
-export default function Line(Props: Props) {
-  return <div style={{ height: '1px', background: Props.colour }} />;
+export default function Line(props: Props) {
+  return <div style={{ height: '1px', background: props.colour }} />;
 }

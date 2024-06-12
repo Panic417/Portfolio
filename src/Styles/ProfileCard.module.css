@@ -1,0 +1,80 @@
+/* ProfileCard.module.css */
+
+.profileCard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+  border-width: 4px;
+  border-color: var(--white);
+  border-style: solid;
+  border-radius: 160px 0px;
+  padding: 24px;
+  min-width: 320px;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.profileImageContainer {
+  border-width: 1px;
+  border-color: var(--brand-primary);
+  border-style: solid;
+  border-radius: 64px;
+  height: 96px;
+  width: 96px;
+  overflow: hidden;
+}
+
+.profileImage {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.textCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactItem {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.tagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.button {
+  cursor: pointer;
+  display: flex;
+  gap: 16px;
+  padding: 16px 32px;
+  background-color: var(--white);
+  border-radius: 32px;
+  align-items: center;
+  width: fit-content;
+}
+
+.buttonText {
+  color: var(--grey);
+}
+
+.buttonIcon {
+  fill: var(--grey);
+}

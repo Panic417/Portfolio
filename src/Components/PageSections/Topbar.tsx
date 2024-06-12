@@ -6,12 +6,10 @@ export default function Topbar() {
   return (
     <div className={styles.container}>
       <div className={styles.logoContainer}>
-        <Text variant="Logo-M" style={{ color: Colours.brandPrimary }}>
+        <Text variant="Logo-M" style={{ color: 'var(--brand-primary)' }}>
           {'</C>'}
         </Text>
-        <Text variant="Logo-M" style={{ color: Colours.white }}>
-          Jez Young
-        </Text>
+        <Text variant="Logo-M">Jez Young</Text>
       </div>
       {/* Uncomment and adjust if you plan to use the buttons */}
       {/* <div className={styles.buttonContainer}>

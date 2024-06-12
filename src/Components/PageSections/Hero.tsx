@@ -1,4 +1,3 @@
-import Colours from '@/Design/Colours';
 import Text from '../UI/Text';
 import ProfileCard from '@/Components/UI/ProfileCard';
 import PersonalInformation from './PersonalInformation';
@@ -9,15 +8,13 @@ export default function Hero() {
   return (
     <div className={styles.heroContainer}>
       <div className={styles.innerContainer}>
-        <Text variant="BG Text-U" style={{ color: Colours.brandSecondary }}>
+        <Text variant="BG Text-U" style={{ color: 'var(--brand-secondary)' }}>
           Developer
         </Text>
         <div className={styles.contentContainer}>
           <ProfileCard />
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <PersonalInformation />
-            <Experience />
-          </div>
+          <PersonalInformation />
+          <Experience />
         </div>
       </div>
     </div>

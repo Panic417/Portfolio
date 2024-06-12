@@ -1,0 +1,9 @@
+.tag {
+  display: 'flex';
+  align-items: 'center';
+  color: var(--background-primary);
+  border: 1px;
+  border-radius: 8px;
+  padding: 0px 8px;
+  box-sizing: border-box;
+}

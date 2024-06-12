@@ -6,7 +6,7 @@
   justify-content: space-evenly;
   padding: 48px 32px;
   border-radius: 80px;
-  background-color: var(--backgroundSecondary);
+  background-color: var(--background-secondary);
   width: fit-content;
   height: fit-content;
 }

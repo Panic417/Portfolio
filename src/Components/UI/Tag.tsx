@@ -1,24 +1,20 @@
 import Colours from '@/Design/Colours';
-import { CSSProperties, ReactNode } from 'react';
+import { ReactNode } from 'react';
+import styles from '@/Styles/Tag.module.css';
 
 interface Props {
   children: ReactNode;
   colour?: string;
 }
 
-export default function Tag(Props: Props) {
+export default function Tag(props: Props) {
   return (
     <div
+      className={styles.tag}
       style={{
-        display: 'flex',
-        alignItems: 'center',
-        backgroundColor: Props.colour ?? Colours.brandPrimary,
-        color: Colours.backgroundPrimary,
-        borderRadius: '8px',
-        padding: '0px 8px',
-        boxSizing: 'border-box'
+        backgroundColor: props.colour ?? 'var(--brand-primary)'
       }}>
-      {Props.children}
+      {props.children}
     </div>
   );
 }

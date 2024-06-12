@@ -18,11 +18,7 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
+  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb)))
     rgb(var(--background-start-rgb));
 }
 
@@ -30,4 +26,23 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+:root {
+  --background-primary: #292f36;
+  --background-secondary: #1a1e23;
+  --brand-primary: #12f7d6;
+  --brand-secondary: #98faec;
+  --grey: #43454d;
+  --white: #ffffff;
+  --orange: #e54f26;
+  --dark-blue: #0c73b8;
+  --yellow: #e7a020;
+  --blue: #28a9e0;
+}
+
+.default-white-text {
+  color: var(
+    --white
+  ) !important; /* Use important to ensure the default color applies unless overridden */
 }
