@@ -4,7 +4,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 128px;
+  gap: 64px;
   padding: 128px;
   align-items: center;
   justify-content: center;
