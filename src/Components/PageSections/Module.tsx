@@ -1,7 +1,9 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import { ReactNode } from 'react';
 import Icon from '../UI/Icon';
 import Text from '../UI/Text';
-import Colours from '@/Design/Colours';
 import styles from '@/Styles/Module.module.css';
 
 export interface Content {
@@ -10,7 +12,7 @@ export interface Content {
 }
 
 interface Props {
-  scroll?: Boolean;
+  scroll?: boolean;
   content?: Content;
   children?: ReactNode;
   backgroundColour?: string;
@@ -28,8 +30,41 @@ export function LineWithBalls() {
 }
 
 export default function Module(props: Props) {
+  const moduleRef = useRef<HTMLDivElement>(null);
+  const childrenRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (moduleRef.current) {
+            moduleRef.current.classList.add(styles.visible);
+          }
+          if (childrenRef.current) {
+            childrenRef.current.classList.add(styles.visible);
+          }
+          observer.unobserve(entry.target);
+        }
+      },
+      {
+        threshold: 0.1
+      }
+    );
+
+    if (moduleRef.current) {
+      observer.observe(moduleRef.current);
+    }
+
+    return () => {
+      if (moduleRef.current) {
+        observer.unobserve(moduleRef.current);
+      }
+    };
+  }, []);
+
   return (
     <div
+      ref={moduleRef}
       className={styles.module}
       style={{
         backgroundColor: props.backgroundColour || 'transparent'
@@ -52,7 +87,9 @@ export default function Module(props: Props) {
           <Text variant="Paragraph-M">{props.content.contentText}</Text>
         </div>
       ) : null}
-      <div className={styles.children}>{props.children}</div>
+      <div ref={childrenRef} className={styles.children}>
+        {props.children}
+      </div>
     </div>
   );
 }

@@ -6,8 +6,7 @@ import styles from '@/Styles/Home.module.css';
 import Module, { Content } from '@/Components/PageSections/Module';
 import Card from '@/Components/UI/Card';
 import Skill from '@/Components/UI/Skill';
-import WorkCard from '@/Components/UI/WorkCard';
-import CarouselComponent from '@/Components/UI/CarouselComponent';
+import WorkCard, { WorkCardProps } from '@/Components/UI/WorkCard';
 
 export default function Home() {
   const skillsModuleContent: Content = {
@@ -18,6 +17,27 @@ export default function Home() {
     contentTitle: 'Works',
     contentText: 'I had the pleasure of working on these awesome projects'
   };
+
+  const previousWorks: WorkCardProps[] = [
+    {
+      imageUrl: 'Images/Eventr_logo.webp',
+      title: 'EventR',
+      text: 'Covering every aspect of event and travel planning, from itinerary creation to team coordination, ensuring seamless experiences for large teams.',
+      hyperlink: 'https://eventr.softpauer.com/'
+    },
+    {
+      imageUrl: 'Images/PV-Logo.webp',
+      title: 'PauerView',
+      text: 'Pauer View, lets you view your 2D and 360° photos taken on a 360 Camera without having to use a desktop computer to transfer your pictures to your Meta Quest VR headset',
+      hyperlink: 'https://www.meta.com/experiences/6815518695227263/'
+    },
+    {
+      imageUrl: 'Images/LegacyLines.png',
+      title: 'Legacy Lines',
+      text: 'A cozy and welcoming tattoo studio located in Brackley, established to support tattoo artists in pursuing their passion. Our studio provides a creative and professional environment where artists can thrive and clients can receive exceptional, personalized tattoos',
+      hyperlink: 'https://www.instagram.com/legacylinestattoostudio/'
+    }
+  ];
 
   const aboutMeBgImage = 'Images/AboutMeBackground.png';
   const skillsImage = 'Images/SkillsBackground.png';
@@ -35,36 +55,12 @@ export default function Home() {
         scroll={true}
         backgroundColour={'var(--background-secondary)'}
         backgroundImageUrl={aboutMeBgImage}>
-        <div
-          style={{
-            display: 'flex',
-            gap: '128px',
-            paddingLeft: '128px',
-            paddingRight: '64px',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}>
+        <div className={styles.aboutMeModuleContent}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
-            <div
-              style={{
-                padding: '16px 40px',
-                border: '4px solid',
-                borderRadius: '40px 0px',
-                borderColor: 'var(--brand-primary)',
-                backgroundColor: 'var(--background-primary)',
-                width: 'fit-content'
-              }}>
+            <div className={styles.aboutMeTitle}>
               <Text variant="H1-U">About Me</Text>
             </div>
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '16px',
-                padding: '24px 40px',
-                borderRadius: '40px',
-                backgroundColor: 'var(--background-primary)'
-              }}>
+            <div className={styles.aboutMeText}>
               <Text variant="Code-M">{'<p>'}</Text>
               <Text variant="Code-M" style={{ color: 'var(--brand-primary)' }}>
                 Hello!
@@ -91,23 +87,12 @@ export default function Home() {
         </div>
       </Module>
       <Module scroll={true} backgroundImageUrl={skillsImage} content={skillsModuleContent}>
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '90px',
-            justifyContent: 'center'
-          }}>
-          <div
-            style={{
-              display: 'flex',
-              gap: '128px',
-              justifyContent: 'center'
-            }}>
+        <div className={styles.skillsModuleContent}>
+          <div className={styles.cardContainer}>
             <Card icon="monitor" title="Web Development" text="HTML·CSS·JS·REACT" />
             <Card icon="phone" title="App Development" text="iOS·Android" />
           </div>
-          <div style={{ display: 'flex', gap: '128px', justifyContent: 'center' }}>
+          <div className={styles.technologyContainer}>
             <Skill name="HTML" icon="html" colour="var(--orange)" />
             <Skill name="CSS" icon="css" colour="var(--dark-blue)" />
             <Skill name="JS" icon="js" colour="var(--yellow)" />
@@ -120,12 +105,17 @@ export default function Home() {
         backgroundColour="var(--background-primary)"
         backgroundImageUrl={worksImage}
         content={worksModuleContent}>
-        <CarouselComponent showTime={5000}>
-          <WorkCard imageUrl="" title="Test 1" text="This is testing working card 1" />
-          <WorkCard imageUrl="" title="Test 2" text="This is testing working card 2" />
-          <WorkCard imageUrl="" title="Test 3" text="This is testing working card 3" />
-          <WorkCard imageUrl="" title="Test 4" text="This is testing working card 4" />
-        </CarouselComponent>
+        <div className={styles.workCardContainer}>
+          {previousWorks.map((work, index) => (
+            <WorkCard
+              key={index}
+              imageUrl={work.imageUrl}
+              title={work.title}
+              text={work.text}
+              hyperlink={work.hyperlink}
+            />
+          ))}
+        </div>
       </Module>
     </main>
   );

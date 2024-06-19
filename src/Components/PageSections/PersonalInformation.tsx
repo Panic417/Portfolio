@@ -55,7 +55,7 @@ export default function PersonalInformation() {
                 borderRadius: '40px',
                 padding: '8px'
               }}>
-              <Icon variant="email" />
+              <Icon variant="email" style={{ fill: 'var(--white)' }} />
             </Button>
           </div>
         </div>
