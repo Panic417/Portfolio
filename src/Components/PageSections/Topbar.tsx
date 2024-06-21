@@ -1,8 +1,20 @@
-import Colours from '@/Design/Colours';
 import Text from '@/Components/UI/Text';
 import styles from '@/Styles/Topbar.module.css';
+import { Content } from './Module';
 
-export default function Topbar() {
+interface Props {
+  modules: Content[];
+}
+
+export default function Topbar(props: Props) {
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    console.log('ID: ' + id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.logoContainer}>
@@ -11,20 +23,17 @@ export default function Topbar() {
         </Text>
         <Text variant="Logo-M">Jez Young</Text>
       </div>
-      {/* Uncomment and adjust if you plan to use the buttons */}
-      {/* <div className={styles.buttonContainer}>
-        <div className={styles.buttons}>
-          <button className={styles.button}>
-            <Text variant="Media-M">About me</Text>
-          </button>
-          <button className={styles.button}>
-            <Text variant="Media-M">Skills</Text>
-          </button>
-          <button className={styles.button}>
-            <Text variant="Media-M">Projects</Text>
-          </button>
-        </div>
-      </div> */}
+      <div className={styles.navLinks}>
+        <button onClick={() => scrollToSection(props.modules[0].contentTitle)}>
+          <Text variant={'Menu-M'}>{props.modules[0].contentTitle}</Text>
+        </button>
+        <button onClick={() => scrollToSection(props.modules[1].contentTitle)}>
+          <Text variant={'Menu-M'}>{props.modules[1].contentTitle}</Text>
+        </button>
+        <button onClick={() => scrollToSection(props.modules[2].contentTitle)}>
+          <Text variant={'Menu-M'}>{props.modules[2].contentTitle}</Text>
+        </button>
+      </div>
     </div>
   );
 }

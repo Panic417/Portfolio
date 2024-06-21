@@ -13,8 +13,6 @@
 .aboutMeModuleContent {
   display: flex;
   gap: 128px;
-  padding-left: 128px;
-  padding-right: 64px;
   align-items: center;
   justify-content: center;
 }
@@ -68,9 +66,16 @@
 
 .workCardContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(658px, 32px));
+  grid-template-columns: repeat(auto-fit, minmax(32px, 624px));
   gap: 32px;
   justify-content: space-around;
+}
+
+.image {
+  max-width: 462px;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
 }
 
 @media (max-width: 768px) {
@@ -92,5 +97,9 @@
     grid-template-columns: repeat(auto-fit, minmax(32px, 272px));
     gap: 64px;
     justify-content: center;
+  }
+
+  .aboutMeModuleContent {
+    flex-direction: column;
   }
 }

@@ -46,3 +46,26 @@ body {
     --white
   ) !important; /* Use important to ensure the default color applies unless overridden */
 }
+
+/* Hide scrollbars for the entire document */
+html,
+body {
+  overflow-x: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 16px;
+  background-color: var(--background-primary);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  border-radius: 16px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 16px;
+  background-color: var(--background-s);
+}

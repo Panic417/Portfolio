@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { ReactNode } from 'react';
+import styles from '@/Styles/Module.module.css';
+import { ReactNode, useEffect, useRef } from 'react';
 import Icon from '../UI/Icon';
 import Text from '../UI/Text';
-import styles from '@/Styles/Module.module.css';
 
 export interface Content {
   contentTitle: string;
@@ -12,6 +11,7 @@ export interface Content {
 }
 
 interface Props {
+  id: string;
   scroll?: boolean;
   content?: Content;
   children?: ReactNode;
@@ -64,6 +64,7 @@ export default function Module(props: Props) {
 
   return (
     <div
+      id={props.id}
       ref={moduleRef}
       className={styles.module}
       style={{

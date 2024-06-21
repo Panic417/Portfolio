@@ -1,22 +1,30 @@
-import Line from '@/Components/UI/Line';
-import Text from '@/Components/UI/Text';
-import Topbar from '@/Components/PageSections/Topbar';
+'use client';
+
 import Hero from '@/Components/PageSections/Hero';
-import styles from '@/Styles/Home.module.css';
 import Module, { Content } from '@/Components/PageSections/Module';
+import Topbar from '@/Components/PageSections/Topbar';
 import Card from '@/Components/UI/Card';
+import Line from '@/Components/UI/Line';
 import Skill from '@/Components/UI/Skill';
+import Text from '@/Components/UI/Text';
 import WorkCard, { WorkCardProps } from '@/Components/UI/WorkCard';
+import styles from '@/Styles/Home.module.css';
 
 export default function Home() {
-  const skillsModuleContent: Content = {
-    contentTitle: 'Skills',
-    contentText: 'I am striving to never stop learning and <s>imprving</s> improving'
-  };
-  const worksModuleContent: Content = {
-    contentTitle: 'Works',
-    contentText: 'I had the pleasure of working on these awesome projects'
-  };
+  const moduleContent: Content[] = [
+    {
+      contentTitle: 'About me',
+      contentText: ''
+    },
+    {
+      contentTitle: 'Skills',
+      contentText: 'I am striving to never stop learning and <s>imprving</s> improving'
+    },
+    {
+      contentTitle: 'Works',
+      contentText: 'I had the pleasure of working on these awesome projects'
+    }
+  ];
 
   const previousWorks: WorkCardProps[] = [
     {
@@ -47,18 +55,19 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <div className={styles.container}>
-        <Topbar />
+        <Topbar modules={moduleContent} />
         <Line colour={'var(--background-grey)'} />
       </div>
       <Hero />
       <Module
+        id={moduleContent[0].contentTitle}
         scroll={true}
         backgroundColour={'var(--background-secondary)'}
         backgroundImageUrl={aboutMeBgImage}>
         <div className={styles.aboutMeModuleContent}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '64px' }}>
             <div className={styles.aboutMeTitle}>
-              <Text variant="H1-U">About Me</Text>
+              <Text variant="H1-U">{moduleContent[0].contentTitle}</Text>
             </div>
             <div className={styles.aboutMeText}>
               <Text variant="Code-M">{'<p>'}</Text>
@@ -79,14 +88,14 @@ export default function Home() {
               <Text variant="Code-M">{'</p>'}</Text>
             </div>
           </div>
-          <img
-            src={laptopImage}
-            alt="Laptop"
-            style={{ maxWidth: '462px', height: 'auto', borderRadius: '16px' }}
-          />
+          <img src={laptopImage} alt="Laptop" className={styles.image} />
         </div>
       </Module>
-      <Module scroll={true} backgroundImageUrl={skillsImage} content={skillsModuleContent}>
+      <Module
+        id={moduleContent[1].contentTitle}
+        scroll={true}
+        backgroundImageUrl={skillsImage}
+        content={moduleContent[1]}>
         <div className={styles.skillsModuleContent}>
           <div className={styles.cardContainer}>
             <Card icon="monitor" title="Web Development" text="HTML·CSS·JS·REACT" />
@@ -101,10 +110,11 @@ export default function Home() {
         </div>
       </Module>
       <Module
+        id={moduleContent[2].contentTitle}
         scroll={true}
         backgroundColour="var(--background-primary)"
         backgroundImageUrl={worksImage}
-        content={worksModuleContent}>
+        content={moduleContent[2]}>
         <div className={styles.workCardContainer}>
           {previousWorks.map((work, index) => (
             <WorkCard

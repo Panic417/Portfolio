@@ -1,6 +1,5 @@
-import React from 'react';
+import styles from '@/Styles/WorkCard.module.css';
 import Text from './Text';
-import styles from "@/Styles/WorkCard.module.css";
 
 export interface WorkCardProps {
   imageUrl: string;
@@ -15,7 +14,7 @@ export default function WorkCard(props: WorkCardProps) {
       {(props.imageUrl !== '' || (props.title !== '' && props.text !== '')) && (
         <div className={styles.content}>
           <div className={styles.imageContainer}>
-            <img src={props.imageUrl} alt={props.title} />
+            <img src={props.imageUrl} alt={props.title} className={styles.image} />
           </div>
           <div className={styles.textContainer}>
             <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
