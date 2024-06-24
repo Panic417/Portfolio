@@ -33,7 +33,7 @@ export default function Text(props: Props) {
       let foundHighlight = false;
 
       for (const highlight of highlights) {
-        const index = remainingText.toLowerCase().indexOf(highlight.toLowerCase());
+        const index = remainingText.indexOf(highlight);
 
         if (index !== -1) {
           if (index > 0) {

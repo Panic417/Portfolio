@@ -18,11 +18,11 @@ export default function Home() {
     },
     {
       contentTitle: 'Skills',
-      contentText: 'I am striving to never stop learning and <s>imprving</s> improving'
+      contentText: 'Striving to never stop learning and improving'
     },
     {
       contentTitle: 'Works',
-      contentText: 'I had the pleasure of working on these awesome projects'
+      contentText: 'I had the pleasure of working on these great projects'
     }
   ];
 
@@ -77,13 +77,21 @@ export default function Home() {
               <Text
                 variant="Code-M"
                 highlightColour={'var(--brand-secondary)'}
-                highlights={['HTML', 'CSS', 'JS', 'REACT', 'writing blogs', 'photography']}>
-                My name is Sinan and I specialize in web developement that utilizes HTML, CSS, JS,
-                and REACT etc. I am a highly motivated individual and eternal optimist dedicated to
-                writing clear, concise, robust code that works. Striving to never stop learning and
-                improving. When I'm not coding, I am writing bolgs, reading, or picking up some new
-                hands-on art project like photography. I like to have my perspective and belief
-                systems challenged so that I see the world through new eyes.
+                highlights={[
+                  'HTML',
+                  'CSS',
+                  'TS',
+                  'REACT',
+                  'UNITY',
+                  'tattoo studio',
+                  '3D modelling'
+                ]}>
+                My name is Jez and I specialize in software developement that utilizes REACT, HTML,
+                CSS, TS, UNITY etc. I am a highly dedicated individual with a knack for tackling
+                complex problems and a constant desire for growth, striving to never stop learning
+                and improving. When I'm not coding, I'm running my tattoo studio, creating content
+                for social media, or picking up some new skills like 3D modelling and printing. I
+                like to work on interesting projects that allow me to learn and grow.
               </Text>
               <Text variant="Code-M">{'</p>'}</Text>
             </div>
@@ -99,13 +107,15 @@ export default function Home() {
         <div className={styles.skillsModuleContent}>
           <div className={styles.cardContainer}>
             <Card icon="monitor" title="Web Development" text="HTML·CSS·JS·REACT" />
-            <Card icon="phone" title="App Development" text="iOS·Android" />
+            <Card icon="game" title="Game Development" text="Unity·C#·VR" />
           </div>
           <div className={styles.technologyContainer}>
             <Skill name="HTML" icon="html" colour="var(--orange)" />
             <Skill name="CSS" icon="css" colour="var(--dark-blue)" />
             <Skill name="JS" icon="js" colour="var(--yellow)" />
             <Skill name="React" icon="react" colour="var(--blue)" />
+            <Skill name="Unity" icon="unity" colour="var(--grey)" />
+            <Skill name="Blender" icon="blender" colour="var(--orange)" />
           </div>
         </div>
       </Module>

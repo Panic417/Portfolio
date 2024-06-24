@@ -2,7 +2,7 @@ import Text from '@/Components/UI/Text';
 import styles from '@/Styles/Experience.module.css';
 
 const experienceData = [
-  { number: '4', lines: ['Programming', 'Language'] },
+  { number: '5', lines: ['Programming', 'Language'] },
   { number: '6', lines: ['Development', 'Tools'] },
   { number: '2', lines: ['Years of', 'Experience'] }
 ];

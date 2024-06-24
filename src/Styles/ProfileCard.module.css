@@ -69,6 +69,11 @@
   border-radius: 32px;
   align-items: center;
   width: fit-content;
+  transition: transform 0.2s ease-in-out;
+}
+
+.button:hover {
+  transform: scale(1.05);
 }
 
 .buttonText {

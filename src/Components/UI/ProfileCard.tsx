@@ -1,10 +1,10 @@
 'use client';
 
 import Icon from '@/Components/UI/Icon';
-import Text from '@/Components/UI/Text';
 import Tag from '@/Components/UI/Tag';
-import Button from './Button';
+import Text from '@/Components/UI/Text';
 import styles from '@/Styles/ProfileCard.module.css';
+import Button from './Button';
 
 const downloadCV = () => {
   const link = document.createElement('a');
@@ -17,7 +17,22 @@ const downloadCV = () => {
 
 const profileImage = '/Images/profile.jpg';
 
-const Tags: string[] = ['HTML', 'CSS', 'TYPESCRIPT', 'TEST'];
+const Tags: string[] = [
+  'HTML',
+  'CSS',
+  'TYPESCRIPT',
+  'REACT',
+  'JAVA',
+  'C++',
+  'REST',
+  'UNITY',
+  'VR',
+  'BLENDER',
+  'DOCKER',
+  'SQL',
+  'NESTJS',
+  'NEXTJS'
+];
 
 export default function ProfileCard() {
   return (
@@ -28,7 +43,7 @@ export default function ProfileCard() {
         </div>
         <div className={styles.textCenter}>
           <Text variant="Logo-M">Jez</Text>
-          <Text variant="Code-M">Developer</Text>
+          <Text variant="Code-M">Software/Game Developer</Text>
         </div>
       </div>
       <div className={styles.contactInfo}>
@@ -53,7 +68,7 @@ export default function ProfileCard() {
           <Text variant="Button-U" className={styles.buttonText}>
             Download CV
           </Text>
-          <Icon variant="download" className={styles.buttonIcon} />
+          <Icon variant="download" className={styles.buttonIcon} style={{ fill: 'var(--grey)' }} />
         </Button>
       </div>
     </div>

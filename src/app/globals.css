@@ -67,5 +67,5 @@ body {
 
 ::-webkit-scrollbar-thumb {
   border-radius: 16px;
-  background-color: var(--background-s);
+  background-color: var(--background-secondary);
 }
