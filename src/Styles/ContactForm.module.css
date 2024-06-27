@@ -29,7 +29,7 @@
   width: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .senderInfo {
     flex-direction: column;
     gap: 32px;

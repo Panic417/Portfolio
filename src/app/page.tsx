@@ -10,7 +10,6 @@ import Line from '@/Components/UI/Line';
 import Skill from '@/Components/UI/Skill';
 import Text from '@/Components/UI/Text';
 import styles from '@/Styles/Home.module.css';
-import Image from 'next/image';
 
 export default function Home() {
   const moduleContent: Content[] = [
@@ -34,7 +33,7 @@ export default function Home() {
 
   const previousWorks: WorkCardProps[] = [
     {
-      imageUrl: 'Images/Eventr_logo.webp',
+      imageUrl: 'Images/EventR-logo.webp',
       title: 'EventR',
       text: 'Covering every aspect of event and travel planning, from itinerary creation to team coordination, ensuring seamless experiences for large teams.',
       hyperlink: 'https://eventr.softpauer.com/'
@@ -102,7 +101,7 @@ export default function Home() {
               <Text variant="Code-M">{'</p>'}</Text>
             </div>
           </div>
-          <Image src={laptopImage} alt="Laptop" className={styles.image} />
+          <img src={laptopImage} alt="Laptop" className={styles.image} />
         </div>
       </Module>
       <Module
