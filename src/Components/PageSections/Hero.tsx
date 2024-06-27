@@ -1,4 +1,4 @@
-import ProfileCard from '@/Components/UI/ProfileCard';
+import ProfileCard from '@/Components/UI/Cards/ProfileCard';
 import styles from '@/Styles/Hero.module.css';
 import { useEffect, useState } from 'react';
 import Text from '../UI/Text';

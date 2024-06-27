@@ -1,5 +1,5 @@
 import styles from '@/Styles/WorkCard.module.css';
-import Text from './Text';
+import Text from '../Text';
 
 export interface WorkCardProps {
   imageUrl: string;

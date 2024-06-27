@@ -1,0 +1,42 @@
+/* TextField.module.css */
+
+.textFieldContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.label {
+  color: var(--brand-primary);
+  padding: 0px 8px;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input {
+  background-color: var(--background-primary);
+  transition: background-color 0.2s ease;
+  outline: none;
+  border: 1px solid transparent;
+  padding: 8px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.focused {
+  background-color: var(--background-secondary);
+}
+
+.errorText {
+  color: var(--red);
+}
+
+.divider {
+  height: 1px;
+  background: var(--brand-primary);
+}

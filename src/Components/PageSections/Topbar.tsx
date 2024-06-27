@@ -9,7 +9,6 @@ interface Props {
 export default function Topbar(props: Props) {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
-    console.log('ID: ' + id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
@@ -24,15 +23,11 @@ export default function Topbar(props: Props) {
         <Text variant="Logo-M">Jez Young</Text>
       </div>
       <div className={styles.navLinks}>
-        <button onClick={() => scrollToSection(props.modules[0].contentTitle)}>
-          <Text variant={'Menu-M'}>{props.modules[0].contentTitle}</Text>
-        </button>
-        <button onClick={() => scrollToSection(props.modules[1].contentTitle)}>
-          <Text variant={'Menu-M'}>{props.modules[1].contentTitle}</Text>
-        </button>
-        <button onClick={() => scrollToSection(props.modules[2].contentTitle)}>
-          <Text variant={'Menu-M'}>{props.modules[2].contentTitle}</Text>
-        </button>
+        {props.modules.map((module, index) => (
+          <button key={index} onClick={() => scrollToSection(module.contentTitle)}>
+            <Text variant={'Menu-M'}>{module.contentTitle}</Text>
+          </button>
+        ))}
       </div>
     </div>
   );

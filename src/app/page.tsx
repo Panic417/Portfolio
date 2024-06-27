@@ -3,11 +3,12 @@
 import Hero from '@/Components/PageSections/Hero';
 import Module, { Content } from '@/Components/PageSections/Module';
 import Topbar from '@/Components/PageSections/Topbar';
-import Card from '@/Components/UI/Card';
+import Card from '@/Components/UI/Cards/Card';
+import WorkCard, { WorkCardProps } from '@/Components/UI/Cards/WorkCard';
+import ContactForm from '@/Components/UI/ContactForm';
 import Line from '@/Components/UI/Line';
 import Skill from '@/Components/UI/Skill';
 import Text from '@/Components/UI/Text';
-import WorkCard, { WorkCardProps } from '@/Components/UI/WorkCard';
 import styles from '@/Styles/Home.module.css';
 
 export default function Home() {
@@ -23,6 +24,10 @@ export default function Home() {
     {
       contentTitle: 'Works',
       contentText: 'I had the pleasure of working on these great projects'
+    },
+    {
+      contentTitle: 'Contact me',
+      contentText: ''
     }
   ];
 
@@ -135,6 +140,31 @@ export default function Home() {
               hyperlink={work.hyperlink}
             />
           ))}
+        </div>
+      </Module>
+      <Module
+        id={moduleContent[3].contentTitle}
+        scroll={true}
+        content={moduleContent[3]}
+        backgroundColour="var(--background-primary)">
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '64px',
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}>
+          <div
+            style={{
+              padding: '16px 40px',
+              border: '2px solid var(--brand-primary)',
+              borderRadius: '32px 0px',
+              width: 'fit-content'
+            }}>
+            <Text variant="Logo-M">Send Me A Message</Text>
+          </div>
+          <ContactForm />
         </div>
       </Module>
     </main>

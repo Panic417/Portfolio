@@ -1,7 +1,7 @@
 import { IconVariant } from '@/Design/Icons';
 import styles from '@/Styles/Card.module.css';
-import Icon from './Icon';
-import Text from './Text';
+import Icon from '../Icon';
+import Text from '../Text';
 
 interface Props {
   icon: IconVariant;

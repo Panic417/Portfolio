@@ -4,7 +4,7 @@ import Icon from '@/Components/UI/Icon';
 import Tag from '@/Components/UI/Tag';
 import Text from '@/Components/UI/Text';
 import styles from '@/Styles/ProfileCard.module.css';
-import Button from './Button';
+import Button from '../Button';
 
 const downloadCV = () => {
   const link = document.createElement('a');

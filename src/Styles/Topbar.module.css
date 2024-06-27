@@ -30,6 +30,7 @@
 .navLinks {
   display: flex;
   gap: 32px;
+  align-items: start;
 }
 
 @media (max-width: 768px) {
@@ -46,5 +47,10 @@
 
   .buttonContainer {
     justify-content: center;
+  }
+
+  .navLinks {
+    flex-direction: column;
+    gap: 16px;
   }
 }
