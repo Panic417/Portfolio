@@ -4,11 +4,8 @@ import nodemailer from 'nodemailer';
 export async function POST(req: NextRequest) {
   try {
     const { name, email, message } = await req.json();
-    // const myEmail = process.env.NEXT_PUBLIC_EMAIL_USERNAME;
-    // const password = process.env.NEXT_PUBLIC_EMAIL_PASSWORD;
-
-    const myEmail = 'jezryoung669@gmail.com';
-    const password = 'lhcr zufm gapw vkzo';
+    const myEmail = process.env.NEXT_PUBLIC_EMAIL_USERNAME;
+    const password = process.env.NEXT_PUBLIC_EMAIL_PASSWORD;
 
     const transporter = nodemailer.createTransport({
       service: 'Gmail',
