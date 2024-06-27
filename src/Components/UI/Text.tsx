@@ -1,4 +1,4 @@
-import { FontStyles, FontStyleVariant } from '@/Design/FontStyles'; // Adjust the path if necessary
+import { FontStyles, FontStyleVariant } from '@/Design/FontStyles';
 import { CSSProperties, ReactNode } from 'react';
 
 interface Props {
@@ -6,8 +6,8 @@ interface Props {
   children: ReactNode;
   style?: CSSProperties;
   className?: string;
-  highlights?: string[]; // highlights is now a string array
-  highlightColour?: string; // Add highlightColour prop
+  highlights?: string[];
+  highlightColour?: string;
 }
 
 export default function Text(props: Props) {
@@ -18,7 +18,7 @@ export default function Text(props: Props) {
   };
 
   const highlightStyle: CSSProperties = {
-    color: highlightColour || 'inherit' // Default to 'inherit' if highlightColour is not provided
+    color: highlightColour || 'inherit'
   };
 
   const processChildren = (text: ReactNode): ReactNode => {
