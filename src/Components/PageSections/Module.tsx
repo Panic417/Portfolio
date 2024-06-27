@@ -37,11 +37,13 @@ export default function Module(props: Props) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (moduleRef.current) {
-            moduleRef.current.classList.add(styles.visible);
+          const moduleElement = moduleRef.current;
+          if (moduleElement) {
+            moduleElement.classList.add(styles.visible);
           }
-          if (childrenRef.current) {
-            childrenRef.current.classList.add(styles.visible);
+          const childrenElement = childrenRef.current;
+          if (childrenElement) {
+            childrenElement.classList.add(styles.visible);
           }
           observer.unobserve(entry.target);
         }
@@ -51,13 +53,15 @@ export default function Module(props: Props) {
       }
     );
 
-    if (moduleRef.current) {
-      observer.observe(moduleRef.current);
+    const moduleElement = moduleRef.current;
+    if (moduleElement) {
+      observer.observe(moduleElement);
     }
 
     return () => {
-      if (moduleRef.current) {
-        observer.unobserve(moduleRef.current);
+      const moduleElement = moduleRef.current;
+      if (moduleElement) {
+        observer.unobserve(moduleElement);
       }
     };
   }, []);

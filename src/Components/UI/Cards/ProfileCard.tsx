@@ -4,6 +4,7 @@ import Icon from '@/Components/UI/Icon';
 import Tag from '@/Components/UI/Tag';
 import Text from '@/Components/UI/Text';
 import styles from '@/Styles/ProfileCard.module.css';
+import Image from 'next/image';
 import Button from '../Button';
 
 const downloadCV = () => {
@@ -39,7 +40,7 @@ export default function ProfileCard() {
     <div className={styles.profileCard}>
       <div className={styles.profileInfo}>
         <div className={styles.profileImageContainer}>
-          <img src={profileImage} alt="Profile Image" className={styles.profileImage} />
+          <Image src={profileImage} alt="Profile Image" className={styles.profileImage} />
         </div>
         <div className={styles.textCenter}>
           <Text variant="Logo-M">Jez</Text>

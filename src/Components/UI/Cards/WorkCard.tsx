@@ -1,4 +1,5 @@
 import styles from '@/Styles/WorkCard.module.css';
+import Image from 'next/image';
 import Text from '../Text';
 
 export interface WorkCardProps {
@@ -14,7 +15,7 @@ export default function WorkCard(props: WorkCardProps) {
       {(props.imageUrl !== '' || (props.title !== '' && props.text !== '')) && (
         <div className={styles.content}>
           <div className={styles.imageContainer}>
-            <img src={props.imageUrl} alt={props.title} className={styles.image} />
+            <Image src={props.imageUrl} alt={props.title} className={styles.image} />
           </div>
           <div className={styles.textContainer}>
             <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>

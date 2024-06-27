@@ -10,6 +10,7 @@ import Line from '@/Components/UI/Line';
 import Skill from '@/Components/UI/Skill';
 import Text from '@/Components/UI/Text';
 import styles from '@/Styles/Home.module.css';
+import Image from 'next/image';
 
 export default function Home() {
   const moduleContent: Content[] = [
@@ -101,7 +102,7 @@ export default function Home() {
               <Text variant="Code-M">{'</p>'}</Text>
             </div>
           </div>
-          <img src={laptopImage} alt="Laptop" className={styles.image} />
+          <Image src={laptopImage} alt="Laptop" className={styles.image} />
         </div>
       </Module>
       <Module
