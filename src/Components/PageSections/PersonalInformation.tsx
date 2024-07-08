@@ -52,7 +52,7 @@ export default function PersonalInformation() {
         </Text>
         <div className={styles.paragraph}>
           <Text variant="Paragraph-M">
-            Experienced Junior Software Developer with a strong background in software engineering
+            Experienced Software Developer with a strong background in software engineering
             and game development, seeking to leverage programming expertise and project experience
             in a dynamic software or game development role. Dedicated to continuous learning and
             skill enhancement through personal projects.{' '}
