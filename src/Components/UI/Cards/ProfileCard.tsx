@@ -8,8 +8,8 @@ import Button from '../Button';
 
 const downloadCV = () => {
   const link = document.createElement('a');
-  link.href = '/Files/JezYoung_CV.pdf';
-  link.download = 'JezYoung_CV.pdf';
+  link.href = '/Files/JezYoungCV.pdf';
+  link.download = 'JezYoungCV.pdf';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
