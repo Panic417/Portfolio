@@ -15,7 +15,7 @@ const downloadCV = () => {
   document.body.removeChild(link);
 };
 
-const profileImage = '/Images/profile.jpg';
+const profileImage = '/Images/Linkedin profile picture.png';
 
 const Tags: string[] = [
   'HTML',
