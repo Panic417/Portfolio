@@ -1,0 +1,111 @@
+/* WorkExperience.module.css */
+
+.workExperienceContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.experienceCard {
+  background-color: var(--background-secondary);
+  border-radius: 16px;
+  padding: 32px;
+  border: 2px solid var(--grey);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.experienceCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-primary);
+}
+
+.experienceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--grey);
+}
+
+.companyInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.experienceContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.achievementsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achievementItem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.technologiesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.technologiesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Current role indicator */
+.experienceCard:first-child {
+  border-color: var(--brand-primary);
+  box-shadow: 0 4px 16px rgba(18, 247, 214, 0.1);
+}
+
+.experienceCard:first-child::before {
+  content: 'Current Role';
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  background-color: var(--brand-primary);
+  color: var(--background-primary);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: medium;
+  font-family: '"IBM Plex Mono", monospace';
+}
+
+.experienceCard:first-child {
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .workExperienceContainer {
+    gap: 32px;
+  }
+
+  .experienceCard {
+    padding: 24px;
+  }
+
+  .experienceHeader {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .technologiesList {
+    gap: 6px;
+  }
+}

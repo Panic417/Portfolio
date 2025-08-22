@@ -1,0 +1,124 @@
+/* About.module.css */
+
+.aboutContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.aboutHeader {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.aboutSubtitle {
+  max-width: 600px;
+}
+
+.aboutContent {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: var(--background-secondary);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--grey);
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.highlightCard {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  background-color: var(--background-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--grey);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.highlightCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-primary);
+}
+
+.highlightIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  background-color: var(--grey);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.highlightContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .aboutContainer {
+    gap: 32px;
+    padding: 0 16px;
+  }
+
+  .aboutText {
+    padding: 24px;
+  }
+
+  .highlightsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .highlightCard {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutHeader {
+    gap: 12px;
+  }
+
+  .aboutContent {
+    gap: 32px;
+  }
+
+  .aboutText {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .highlightCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .highlightIcon {
+    align-self: center;
+  }
+}

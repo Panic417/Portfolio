@@ -17,21 +17,24 @@ const downloadCV = () => {
 
 const profileImage = '/Images/Linkedin profile picture.png';
 
+// Updated tags reflecting CV technical skills
 const Tags: string[] = [
-  'HTML',
-  'CSS',
-  'TYPESCRIPT',
   'REACT',
-  'JAVA',
-  'C++',
-  'REST',
-  'UNITY',
-  'VR',
-  'BLENDER',
-  'DOCKER',
+  'TYPESCRIPT',
+  'NEXTJS',
+  'GRAPHQL',
+  'NODE.JS',
   'SQL',
-  'NESTJS',
-  'NEXTJS'
+  'UNITY',
+  'VR/AR',
+  'AWS',
+  'DOCKER',
+  'C#',
+  'IoT',
+  'BLE/HTTP',
+  'TDD',
+  'REST APIs',
+  'GIT'
 ];
 
 export default function ProfileCard() {
@@ -43,7 +46,7 @@ export default function ProfileCard() {
         </div>
         <div className={styles.textCenter}>
           <Text variant="Logo-M">Jez</Text>
-          <Text variant="Code-M">Software/Game Developer</Text>
+          <Text variant="Code-M">Full Stack Developer</Text>
         </div>
       </div>
       <div className={styles.contactInfo}>
@@ -57,7 +60,7 @@ export default function ProfileCard() {
         </div>
         <div className={styles.contactItem}>
           <Icon variant="briefcase" style={{ fill: 'var(--brand-primary)' }} />
-          <Text variant="Code-M">Full-time</Text>
+          <Text variant="Code-M">Full-time / Remote</Text>
         </div>
         <div className={styles.tagsContainer}>
           {Tags.map((tag, index) => (

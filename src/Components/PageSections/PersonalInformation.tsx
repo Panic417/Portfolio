@@ -40,7 +40,7 @@ export default function PersonalInformation() {
             </Text>
             <Text variant={'H1-U'}>,</Text>
           </div>
-          <Text variant={'H1-U'}>Software / Game Developer</Text>
+          <Text variant={'H1-U'}>Full Stack Developer</Text>
         </div>
         <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
           {'</h1>'}
@@ -52,10 +52,12 @@ export default function PersonalInformation() {
         </Text>
         <div className={styles.paragraph}>
           <Text variant="Paragraph-M">
-            Experienced Software Developer with a strong background in software engineering
-            and game development, seeking to leverage programming expertise and project experience
-            in a dynamic software or game development role. Dedicated to continuous learning and
-            skill enhancement through personal projects.{' '}
+            Passionate full-stack developer with 3+ years of experience in web, software, and VR
+            development. Proven track record of delivering innovative SaaS solutions, VR
+            applications, and modern web platforms. Currently building sports analytics solutions at
+            TrainMyAthlete, with expertise in React, TypeScript, and cutting-edge technologies.
+            Specialized in performance optimization, user experience enhancement, and solving
+            complex technical challenges through innovative approaches.
           </Text>
         </div>
         <Text variant="Paragraph-M" style={{ color: 'var(--brand-secondary)' }}>
