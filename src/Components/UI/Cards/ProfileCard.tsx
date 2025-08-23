@@ -15,7 +15,7 @@ const downloadCV = () => {
   document.body.removeChild(link);
 };
 
-const profileImage = '/Images/Linkedin profile picture.png';
+const profileImage = 'Images/Linkedin profile picture.png';
 
 // Updated tags reflecting CV technical skills
 const Tags: string[] = [

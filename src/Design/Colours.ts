@@ -8,7 +8,9 @@ const Colours = {
   orange: '#E54F26',
   darkBlue: '#0C73B8',
   yellow: '#E7A020',
-  blue: '#28A9E0'
+  blue: '#28A9E0',
+  green: '#68A063',
+  neonPink: '#E535AB'
 };
 
 export default Colours;

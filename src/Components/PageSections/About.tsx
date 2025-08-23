@@ -51,15 +51,15 @@ export default function About() {
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-            🚀 Currently at <span style={{ color: 'var(--brand-primary)' }}>Train My Athlete</span>,
-            I'm building next-generation sports analytics tools that help professional athletes and
+            Currently at <span style={{ color: 'var(--brand-primary)' }}>TrainMyAthlete</span>, I'm
+            building next-generation sports analytics tools that help professional athletes and
             teams optimize their performance through data-driven insights. I take ownership of
             features end-to-end, working independently while collaborating directly with leadership
             on technical architecture and product roadmap decisions.
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-            🎮 Previously at <span style={{ color: 'var(--brand-primary)' }}>SoftPauer</span>, I
+            Previously at <span style={{ color: 'var(--brand-primary)' }}>SoftPauer</span>, I
             pioneered VR development projects, including the groundbreaking
             <span style={{ color: 'var(--brand-primary)' }}> PauerView system</span> - a Unity VR
             application with real-time 360° camera integration via BLE and HTTP protocols. This
@@ -68,10 +68,10 @@ export default function About() {
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-            💻 My technical expertise spans enterprise React development, legacy system
-            modernization (including 4K+ display support), database optimization, and performance
-            engineering. I've successfully delivered solutions serving thousands of users across
-            multiple industries.
+            My technical expertise spans enterprise React development, legacy system modernization
+            (including 4K+ display support), database optimization, and performance engineering.
+            I've successfully delivered solutions serving thousands of users across multiple
+            industries.
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>

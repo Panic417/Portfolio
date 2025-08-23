@@ -1,16 +1,16 @@
 'use client';
 
-import About from '@/Components/PageSections/About';
 import Hero from '@/Components/PageSections/Hero';
 import Module from '@/Components/PageSections/Module';
 import Topbar from '@/Components/PageSections/Topbar';
+import About from '@/Components/PageSections/About';
 import WorkExperience from '@/Components/PageSections/WorkExperience';
 import Card from '@/Components/UI/Cards/Card';
 import WorkCard from '@/Components/UI/Cards/WorkCard';
-import ContactForm from '@/Components/UI/ContactForm';
 import Skill from '@/Components/UI/Skill';
-import Colours from '@/Design/Colours';
+import ContactForm from '@/Components/UI/ContactForm';
 import styles from '@/Styles/Home.module.css';
+import Colours from '@/Design/Colours';
 
 const modules = [
   {
@@ -39,39 +39,39 @@ const modules = [
 
 const workProjects = [
   {
-    imageUrl: '/images/pauerview-vr.png',
-    title: 'PauerView VR/360° Camera System',
-    text: 'Pioneering Unity VR application with wireless media transfer via BLE/HTTP protocols. Industry-first solution for real-time 360° camera connectivity, surpassing competitor standards.',
-    hyperlink: 'https://github.com/yourusername/pauerview'
-  },
-  {
-    imageUrl: '/images/train-my-athlete.png',
+    imageUrl: 'Images/train-my-athlete.png',
     title: 'Sports Analytics Platform',
     text: 'Full-stack SaaS platform for professional sports teams using React, TypeScript, and GraphQL. Real-time athlete performance metrics with advanced data visualization.',
     hyperlink: 'https://trainmyathlete.com'
   },
   {
-    imageUrl: '/images/legacy-modernization.png',
-    title: 'Legacy System Modernization',
-    text: 'Architected resolution detection and scaling mechanisms to modernize enterprise software for 4K+ display support, serving thousands of users with improved performance.',
-    hyperlink: '#'
+    imageUrl: 'Images/PV-Logo.webp',
+    title: 'PauerView VR/360° Camera System',
+    text: 'Pioneering Unity VR application with wireless media transfer via BLE/HTTP protocols. Industry-first solution for real-time 360° camera connectivity, surpassing competitor standards.',
+    hyperlink: 'https://www.meta.com/experiences/6815518695227263/'
   },
   {
-    imageUrl: '/images/eventr-platform.png',
+    imageUrl: 'Images/EventR-Logo.webp',
     title: 'EventR Digital Itinerary System',
     text: 'Comprehensive travel planning platform with real-time updates and seamless API integrations. Enhanced user experience and streamlined travel coordination capabilities.',
-    hyperlink: '#'
+    hyperlink: 'https://eventr.softpauer.com/'
+  },
+  {
+    imageUrl: 'Images/legacy-modernization.png',
+    title: 'Legacy System Modernization',
+    text: 'Architected resolution detection and scaling mechanisms to modernize enterprise software for 4K+ display support, serving users with improved performance.'
   }
 ];
 
 const skillsData = [
   { icon: 'react' as const, name: 'React', colour: Colours.blue },
-  { icon: 'js' as const, name: 'TypeScript', colour: Colours.darkBlue },
+  { icon: 'ts' as const, name: 'TypeScript', colour: Colours.darkBlue },
+  { icon: 'js' as const, name: 'JavaScript', colour: Colours.yellow },
   { icon: 'unity' as const, name: 'Unity', colour: Colours.grey },
   { icon: 'html' as const, name: 'HTML5', colour: Colours.orange },
   { icon: 'css' as const, name: 'CSS3', colour: Colours.darkBlue },
-  { icon: 'js' as const, name: 'Node.js', colour: Colours.yellow },
-  { icon: 'monitor' as const, name: 'GraphQL', colour: Colours.brandPrimary },
+  { icon: 'js' as const, name: 'Node.js', colour: Colours.green },
+  { icon: 'gql' as const, name: 'GraphQL', colour: Colours.neonPink },
   { icon: 'code' as const, name: 'VR/AR', colour: Colours.brandSecondary }
 ];
 
@@ -108,17 +108,32 @@ export default function Home() {
       <Hero />
 
       {/* About Section */}
-      <Module id="About" content={modules[0]} backgroundColour="var(--background-primary)">
+      <Module
+        id="About"
+        scroll={true}
+        content={modules[0]}
+        backgroundColour="var(--background-primary)"
+        backgroundImageUrl="Images/AboutMeBackground.png">
         <About />
       </Module>
 
       {/* Experience Section */}
-      <Module id="Experience" content={modules[1]} backgroundColour="var(--background-secondary)">
+      <Module
+        id="Experience"
+        scroll={true}
+        content={modules[1]}
+        backgroundColour="var(--background-secondary)"
+        backgroundImageUrl="Images/SkillsBackground.png">
         <WorkExperience />
       </Module>
 
       {/* Skills Section */}
-      <Module id="Skills" content={modules[2]} backgroundColour="var(--background-primary)">
+      <Module
+        id="Skills"
+        scroll={true}
+        content={modules[2]}
+        backgroundColour="var(--background-primary)"
+        backgroundImageUrl="Images/Works.png">
         <div className={styles.skillsModuleContent}>
           <div className={styles.cardContainer}>
             {servicesData.map((service, index) => (
@@ -134,7 +149,12 @@ export default function Home() {
       </Module>
 
       {/* Work/Projects Section */}
-      <Module id="Work" content={modules[3]} backgroundColour="var(--background-secondary)">
+      <Module
+        id="Work"
+        scroll={true}
+        content={modules[3]}
+        backgroundColour="var(--background-secondary)"
+        backgroundImageUrl="Images/laptop.png">
         <div className={styles.workCardContainer}>
           {workProjects.map((project, index) => (
             <WorkCard
