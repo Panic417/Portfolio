@@ -1,36 +1,207 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Jez Young - Portfolio Website
 
-## Getting Started
+A modern, responsive portfolio website built with Next.js, TypeScript, and custom CSS modules. Features smooth animations, interactive components, and a contact form with email functionality.
 
-First, run the development server:
+## 🌟 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Responsive Design**: Fully responsive layout that works across all devices
+- **Modern Tech Stack**: Built with Next.js 14+, TypeScript, and CSS Modules
+- **Interactive UI**: Smooth scroll animations and hover effects
+- **Contact Form**: Working contact form with email integration via Nodemailer
+- **Performance Optimized**: Server-side rendering and optimized images
+- **Modular Components**: Reusable UI components with TypeScript interfaces
+- **Professional Portfolio**: Showcases work experience, skills, and projects
+
+## 🚀 Live Demo
+
+Visit the live site: [jezy.vercel.app](https://jezy.vercel.app)
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- **Next.js 14+** - React framework with App Router
+- **TypeScript** - Type-safe JavaScript
+- **CSS Modules** - Scoped styling
+- **Custom Fonts** - IBM Plex Mono and Ubuntu fonts
+
+### Backend
+
+- **Node.js** - Runtime environment
+- **Nodemailer** - Email sending functionality
+- **Gmail SMTP** - Email service integration
+
+### Development Tools
+
+- **ESLint** - Code linting
+- **Git** - Version control
+- **Vercel** - Deployment platform
+
+## 📦 Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/yourusername/portfolio.git
+   cd portfolio
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+
+   Create a `.env.local` file in the root directory:
+
+   ```env
+   NEXT_PUBLIC_EMAIL_USERNAME=your-gmail@gmail.com
+   NEXT_PUBLIC_EMAIL_PASSWORD=your-app-password
+   ```
+
+   **Note**: Use Gmail App Passwords for secure authentication. [Learn how to create an App Password](https://support.google.com/accounts/answer/185833)
+
+4. **Run the development server**
+
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   ```
+
+5. **Open your browser**
+
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+```
+├── app/
+│   ├── api/email/route.ts          # Email API endpoint
+│   ├── globals.css                 # Global styles and CSS variables
+│   ├── layout.tsx                  # Root layout component
+│   └── page.tsx                    # Main page component
+├── Components/
+│   ├── PageSections/               # Main page sections
+│   │   ├── About.tsx
+│   │   ├── Experience.tsx
+│   │   ├── Hero.tsx
+│   │   ├── Module.tsx              # Reusable section wrapper
+│   │   ├── PersonalInformation.tsx
+│   │   ├── Topbar.tsx
+│   │   └── WorkExperience.tsx
+│   └── UI/                         # Reusable UI components
+│       ├── Cards/
+│       │   ├── Card.tsx
+│       │   ├── ProfileCard.tsx
+│       │   └── WorkCard.tsx
+│       ├── Button.tsx
+│       ├── ContactForm.tsx
+│       ├── Icon.tsx
+│       ├── Line.tsx
+│       ├── Skill.tsx
+│       ├── Tag.tsx
+│       ├── Text.tsx
+│       └── TextField.tsx
+├── Design/
+│   ├── Colours.ts                  # Color palette and theme
+│   ├── FontStyles.ts               # Typography system
+│   └── Icons/                      # SVG icon components
+├── Styles/                         # CSS Module files
+│   ├── *.module.css
+├── public/
+│   ├── Images/                     # Image assets
+│   └── Files/                      # Downloadable files (CV)
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Design System
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Colors
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- **Background Primary**: `#292F36` - Main dark background
+- **Background Secondary**: `#1A1E23` - Secondary dark areas
+- **Brand Primary**: `#12F7D6` - Cyan accent color
+- **Brand Secondary**: `#98FAEC` - Light cyan
+- **White**: `#FFFFFF` - Text color
+- **Grey**: `#43454D` - Neutral elements
 
-## Learn More
+### Typography
 
-To learn more about Next.js, take a look at the following resources:
+- **Display Font**: Ubuntu - For headings and large text
+- **Code Font**: IBM Plex Mono - For technical content and UI elements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- **Modular Architecture**: Each component is self-contained with its own styles
+- **TypeScript Interfaces**: Fully typed component props
+- **Responsive Design**: Mobile-first approach with breakpoints
 
-## Deploy on Vercel
+## 📱 Responsive Breakpoints
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Desktop**: 1024px and above
+- **Tablet**: 768px to 1023px
+- **Mobile**: Below 768px
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## 🔧 Configuration
+
+### Email Setup
+
+The contact form uses Gmail SMTP. To set up email functionality:
+
+1. Enable 2-factor authentication on your Gmail account
+2. Generate an App Password for the application
+3. Add your credentials to `.env.local`
+
+### Customization
+
+- **Colors**: Modify `Design/Colours.ts` and CSS variables in `globals.css`
+- **Fonts**: Update `Design/FontStyles.ts` and font imports
+- **Content**: Edit the data arrays in `page.tsx` for projects, skills, and experience
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy automatically on every push
+
+### Other Platforms
+
+The project can be deployed on any platform that supports Next.js:
+
+- Netlify
+- Heroku
+- Railway
+- DigitalOcean App Platform
+
+## 📊 Performance Features
+
+- **Image Optimization**: Next.js automatic image optimization
+- **Code Splitting**: Automatic code splitting for faster loading
+- **SEO Optimized**: Meta tags and structured data
+- **Intersection Observer**: Smooth scroll animations
+- **CSS Modules**: Scoped styles prevent conflicts
+
+## 🔄 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+## 📞 Contact
+
+- **Email**: jezryoung669@gmail.com
+- **LinkedIn**: [linkedin.com/in/jezyoung](https://linkedin.com/in/jezyoung)
+- **Portfolio**: [jezy.vercel.app](https://jezy.vercel.app)
+
+---
+
+Made with ❤️ by [Jez Young](https://jezy.vercel.app)
