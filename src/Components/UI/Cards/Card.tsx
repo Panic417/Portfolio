@@ -10,7 +10,6 @@ interface Props {
 }
 
 export default function Card(props: Props) {
-  // Clone the icon and pass the appropriate props
   const iconWithProps = React.cloneElement(props.icon, {
     fill: 'var(--background-primary)',
     style: props.iconStyle

@@ -14,13 +14,9 @@ export default function PersonalInformation() {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
-
-    // Set initial state
     handleResize();
 
     window.addEventListener('resize', handleResize);
-
-    // Cleanup event listener on component unmount
     return () => {
       window.removeEventListener('resize', handleResize);
     };

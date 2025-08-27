@@ -9,7 +9,6 @@ interface Props {
 }
 
 export default function Skill({ icon, iconStyle, name, colour }: Props) {
-  // Clone the icon and pass the fill prop to it
   const iconWithProps = React.cloneElement(icon, {
     fill: 'var(--white)',
     style: iconStyle
