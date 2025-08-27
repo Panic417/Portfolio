@@ -3,6 +3,7 @@
 import Button from '@/Components/UI/Button';
 import Icon from '@/Components/UI/Icon';
 import Text from '@/Components/UI/Text';
+import EmailIcon from '@/Design/Icons/Email';
 import styles from '@/Styles/PersonalInformation.module.css';
 import { useEffect, useState } from 'react';
 
@@ -78,14 +79,13 @@ export default function PersonalInformation() {
             {"Let's Talk"}
           </Text>
           <Icon
-            variant="email"
             style={{
-              fill: 'var(--white)',
               backgroundColor: 'var(--background-primary)',
               borderRadius: '40px',
               padding: '12px'
-            }}
-          />
+            }}>
+            <EmailIcon height={16} width={16} fill="var(--white)" />
+          </Icon>
         </Button>
       </div>
     </div>

@@ -1,6 +1,8 @@
+import SendIcon from '@/Design/Icons/Send';
 import styles from '@/Styles/ContactForm.module.css';
 import DOMPurify from 'dompurify';
 import { useState } from 'react';
+import Button from './Button';
 import Icon from './Icon';
 import Text from './Text';
 import TextField from './TextField';
@@ -89,12 +91,12 @@ export default function ContactForm() {
         required
         placeholder="Enter your message"
       />
-      <button className={styles.button} onClick={sendMessage}>
-        <Text variant="Button-U" style={{ color: 'var(--background-primary)' }}>
+      <Button className={styles.button} onClick={sendMessage}>
+        <Text variant="Button-U" style={{ color: 'var(--background-secondary)' }}>
           Send Message
         </Text>
-        <Icon variant="send" style={{ fill: 'var(--background-primary)' }} />
-      </button>
+        <SendIcon fill="var(--background-primary)" width={16} height={16} />
+      </Button>
     </div>
   );
 }

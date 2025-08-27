@@ -1,27 +1,30 @@
-import Icon from '@/Components/UI/Icon';
 import Text from '@/Components/UI/Text';
+import CodeIcon from '@/Design/Icons/Code';
+import GameIcon from '@/Design/Icons/Game';
+import MonitorIcon from '@/Design/Icons/Monitor';
+import UserIcon from '@/Design/Icons/User';
 import styles from '@/Styles/About.module.css';
 
 const highlights = [
   {
-    icon: 'code' as const,
+    icon: <CodeIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'Full-Stack Expertise',
     description: '3+ years delivering end-to-end solutions from React frontends to GraphQL backends'
   },
   {
-    icon: 'game' as const,
+    icon: <GameIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'VR/AR Innovation',
     description:
       'Pioneering immersive experiences with Unity, including groundbreaking 360° camera integration'
   },
   {
-    icon: 'monitor' as const,
+    icon: <MonitorIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'SaaS Development',
     description:
       'Building scalable sports analytics platforms serving professional athletes and teams'
   },
   {
-    icon: 'user' as const,
+    icon: <UserIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'Leadership & Ownership',
     description: 'Taking features from conception to deployment with direct C-suite collaboration'
   }
@@ -92,9 +95,7 @@ export default function About() {
         <div className={styles.highlightsGrid}>
           {highlights.map((highlight, index) => (
             <div key={index} className={styles.highlightCard}>
-              <div className={styles.highlightIcon}>
-                <Icon variant={highlight.icon} style={{ fill: 'var(--brand-primary)' }} />
-              </div>
+              <div className={styles.highlightIcon}>{highlight.icon}</div>
               <div className={styles.highlightContent}>
                 <Text variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
                   {highlight.title}

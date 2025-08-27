@@ -1,5 +1,6 @@
 'use client';
 
+import ScrollIcon from '@/Design/Icons/Scroll';
 import styles from '@/Styles/Module.module.css';
 import { ReactNode, useEffect, useRef } from 'react';
 import Icon from '../UI/Icon';
@@ -80,7 +81,7 @@ export default function Module(props: Props) {
           backgroundImage: `url(${props.backgroundImageUrl})`
         }}
       />
-      {props.scroll ? <Icon variant="scroll" style={{ fill: 'var(--white)' }} /> : null}
+      {props.scroll ? <ScrollIcon height={146} width={32} fill="var(--white)" /> : null}
       {props.content != null ? (
         <div className={styles.contentWrapper}>
           <div className={styles.contentWrapper}>

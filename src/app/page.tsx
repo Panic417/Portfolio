@@ -1,16 +1,29 @@
 'use client';
 
+import About from '@/Components/PageSections/About';
 import Hero from '@/Components/PageSections/Hero';
 import Module from '@/Components/PageSections/Module';
 import Topbar from '@/Components/PageSections/Topbar';
-import About from '@/Components/PageSections/About';
 import WorkExperience from '@/Components/PageSections/WorkExperience';
 import Card from '@/Components/UI/Cards/Card';
 import WorkCard from '@/Components/UI/Cards/WorkCard';
-import Skill from '@/Components/UI/Skill';
 import ContactForm from '@/Components/UI/ContactForm';
+import Skill from '@/Components/UI/Skill';
+import Colours, { IconColours } from '@/Design/Colours';
+import CodeIcon from '@/Design/Icons/Code';
+import GameIcon from '@/Design/Icons/Game';
+import MonitorIcon from '@/Design/Icons/Monitor';
+import UserIcon from '@/Design/Icons/User';
+import BlenderIcon from '@/Design/SkillIcons/Blender';
+import CssIcon from '@/Design/SkillIcons/Css';
+import GqlIcon from '@/Design/SkillIcons/Gql';
+import HtmlIcon from '@/Design/SkillIcons/Html';
+import JsIcon from '@/Design/SkillIcons/Js';
+import NodeIcon from '@/Design/SkillIcons/Node';
+import ReactIcon from '@/Design/SkillIcons/React';
+import TsIcon from '@/Design/SkillIcons/Ts';
+import UnityIcon from '@/Design/SkillIcons/Unity';
 import styles from '@/Styles/Home.module.css';
-import Colours from '@/Design/Colours';
 
 const modules = [
   {
@@ -51,48 +64,44 @@ const workProjects = [
     hyperlink: 'https://www.meta.com/experiences/6815518695227263/'
   },
   {
-    imageUrl: 'Images/EventR-Logo.webp',
+    imageUrl: 'Images/EventR-logo.webp',
     title: 'EventR Digital Itinerary System',
     text: 'Comprehensive travel planning platform with real-time updates and seamless API integrations. Enhanced user experience and streamlined travel coordination capabilities.',
     hyperlink: 'https://eventr.softpauer.com/'
-  },
-  {
-    imageUrl: 'Images/legacy-modernization.png',
-    title: 'Legacy System Modernization',
-    text: 'Architected resolution detection and scaling mechanisms to modernize enterprise software for 4K+ display support, serving users with improved performance.'
   }
 ];
 
 const skillsData = [
-  { icon: 'react' as const, name: 'React', colour: Colours.blue },
-  { icon: 'ts' as const, name: 'TypeScript', colour: Colours.darkBlue },
-  { icon: 'js' as const, name: 'JavaScript', colour: Colours.yellow },
-  { icon: 'unity' as const, name: 'Unity', colour: Colours.grey },
-  { icon: 'html' as const, name: 'HTML5', colour: Colours.orange },
-  { icon: 'css' as const, name: 'CSS3', colour: Colours.darkBlue },
-  { icon: 'js' as const, name: 'Node.js', colour: Colours.green },
-  { icon: 'gql' as const, name: 'GraphQL', colour: Colours.neonPink },
-  { icon: 'code' as const, name: 'VR/AR', colour: Colours.brandSecondary }
+  { icon: <ReactIcon height={48} width={48} />, name: 'React', colour: IconColours.react },
+  { icon: <TsIcon height={48} width={48} />, name: 'TypeScript', colour: IconColours.ts },
+  { icon: <JsIcon height={48} width={48} />, name: 'JavaScript', colour: IconColours.js },
+  { icon: <UnityIcon height={48} width={48} />, name: 'Unity', colour: IconColours.unity },
+  { icon: <HtmlIcon height={48} width={48} />, name: 'HTML', colour: IconColours.html },
+  { icon: <CssIcon height={48} width={48} />, name: 'CSS', colour: IconColours.css },
+  { icon: <NodeIcon height={48} width={48} />, name: 'Node.js', colour: IconColours.node },
+  { icon: <GqlIcon height={48} width={48} />, name: 'GraphQL', colour: IconColours.gql },
+  { icon: <CodeIcon height={48} width={48} />, name: 'VR/AR', colour: Colours.brandSecondary },
+  { icon: <BlenderIcon height={48} width={48} />, name: 'Blender', colour: IconColours.blender }
 ];
 
 const servicesData = [
   {
-    icon: 'code' as const,
+    icon: <CodeIcon height={32} width={32} />,
     title: 'Full-Stack Development',
     text: 'End-to-end web application development using modern technologies like React, TypeScript, and Node.js with GraphQL APIs.'
   },
   {
-    icon: 'game' as const,
+    icon: <GameIcon height={32} width={32} />,
     title: 'VR/AR Development',
     text: 'Immersive experience creation using Unity and C#, including IoT integration and wireless communication protocols.'
   },
   {
-    icon: 'monitor' as const,
+    icon: <MonitorIcon height={32} width={32} />,
     title: 'SaaS Solutions',
     text: 'Scalable software-as-a-service platforms with real-time data processing, analytics, and performance optimization.'
   },
   {
-    icon: 'user' as const,
+    icon: <UserIcon height={32} width={32} />,
     title: 'System Modernization',
     text: 'Legacy system upgrades and performance improvements, including database optimization and architecture enhancements.'
   }

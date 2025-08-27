@@ -1,8 +1,11 @@
 'use client';
 
-import Icon from '@/Components/UI/Icon';
 import Tag from '@/Components/UI/Tag';
 import Text from '@/Components/UI/Text';
+import BriefCaseIcon from '@/Design/Icons/BriefCase';
+import DownloadIcon from '@/Design/Icons/Download';
+import EmailIcon from '@/Design/Icons/Email';
+import LocationIcon from '@/Design/Icons/Location';
 import styles from '@/Styles/ProfileCard.module.css';
 import Button from '../Button';
 
@@ -15,7 +18,7 @@ const downloadCV = () => {
   document.body.removeChild(link);
 };
 
-const profileImage = 'Images/Linkedin profile picture.png';
+const profileImage = '/Images/Linkedin profile picture.png';
 
 // Updated tags reflecting CV technical skills
 const Tags: string[] = [
@@ -51,15 +54,15 @@ export default function ProfileCard() {
       </div>
       <div className={styles.contactInfo}>
         <div className={styles.contactItem}>
-          <Icon variant="email" style={{ fill: 'var(--brand-primary)' }} />
+          <EmailIcon fill="var(--brand-primary)" width={16} height={16} />
           <Text variant="Code-M">jezryoung669@gmail.com</Text>
         </div>
         <div className={styles.contactItem}>
-          <Icon variant="location" style={{ fill: 'var(--brand-primary)' }} />
+          <LocationIcon fill="var(--brand-primary)" width={16} height={16} />
           <Text variant="Code-M">United Kingdom</Text>
         </div>
         <div className={styles.contactItem}>
-          <Icon variant="briefcase" style={{ fill: 'var(--brand-primary)' }} />
+          <BriefCaseIcon fill="var(--brand-primary)" width={16} height={16} />
           <Text variant="Code-M">Full-time / Remote</Text>
         </div>
         <div className={styles.tagsContainer}>
@@ -71,7 +74,7 @@ export default function ProfileCard() {
           <Text variant="Button-U" className={styles.buttonText}>
             Download CV
           </Text>
-          <Icon variant="download" className={styles.buttonIcon} style={{ fill: 'var(--grey)' }} />
+          <DownloadIcon fill="var(--grey)" width={16} height={16} />
         </Button>
       </div>
     </div>

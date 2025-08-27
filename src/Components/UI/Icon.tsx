@@ -1,30 +1,18 @@
-import React, { CSSProperties, ReactElement, cloneElement } from 'react';
-import Icons, { IconVariant } from '@/Design/Icons';
+import React, { CSSProperties } from 'react';
 
-interface Props {
-  variant: IconVariant;
-  style?: CSSProperties;
+export interface IconProps {
+  height?: number;
+  width?: number;
+  fill?: string;
   className?: string;
+  style?: CSSProperties;
 }
 
-export default function Icon(props: Props) {
-  const { variant, style } = props;
-  const icon = Icons[variant];
+interface Props {
+  children: React.ReactNode;
+  style?: CSSProperties;
+}
 
-  const fill = style?.fill ? (style.fill as string) : 'currentColor';
-
-  const setFill = (icon: ReactElement) => {
-    return cloneElement(icon, {
-      ...icon.props,
-      children: React.Children.map(icon.props.children, (child: ReactElement) =>
-        cloneElement(child, { ...child.props, fill })
-      )
-    });
-  };
-
-  return (
-    <span className={props.className} style={style}>
-      {setFill(icon)}
-    </span>
-  );
+export default function Icon({ children, style }: Props) {
+  return <div style={style}>{children}</div>;
 }

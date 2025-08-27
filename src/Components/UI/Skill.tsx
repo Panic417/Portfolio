@@ -1,14 +1,20 @@
-import { IconVariant } from '@/Design/Icons';
-import Icon from './Icon';
+import React from 'react';
 import Text from './Text';
 
 interface Props {
-  icon: IconVariant;
+  icon: React.ReactElement;
+  iconStyle?: React.CSSProperties;
   name: string;
   colour: string;
 }
 
-export default function Skill(props: Props) {
+export default function Skill({ icon, iconStyle, name, colour }: Props) {
+  // Clone the icon and pass the fill prop to it
+  const iconWithProps = React.cloneElement(icon, {
+    fill: 'var(--white)',
+    style: iconStyle
+  });
+
   return (
     <div
       style={{
@@ -23,13 +29,16 @@ export default function Skill(props: Props) {
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: '80px',
-          backgroundColor: props.colour,
-          padding: '40px'
+          backgroundColor: colour,
+          padding: '40px',
+          height: '128px',
+          width: '128px',
+          display: 'flex'
         }}>
-        <Icon variant={props.icon} />
+        {iconWithProps}
       </div>
-      <Text variant="H2-M" style={{ color: props.colour }}>
-        {props.name}
+      <Text variant="H2-M" style={{ color: colour }}>
+        {name}
       </Text>
     </div>
   );
