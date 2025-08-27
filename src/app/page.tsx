@@ -60,13 +60,13 @@ const workProjects = [
   {
     imageUrl: 'Images/PV-Logo.webp',
     title: 'PauerView VR/360° Camera System',
-    text: 'Pioneering Unity VR application with wireless media transfer via BLE/HTTP protocols. Industry-first solution for real-time 360° camera connectivity, surpassing competitor standards.',
+    text: 'Pioneering Unity VR application with wireless media transfer via BLE/HTTP protocols. Industry-first solution for real-time 360° camera connectivity with resolution detection, surpassing competitor standards.',
     hyperlink: 'https://www.meta.com/experiences/6815518695227263/'
   },
   {
     imageUrl: 'Images/EventR-logo.webp',
     title: 'EventR Digital Itinerary System',
-    text: 'Comprehensive travel planning platform with real-time updates and seamless API integrations. Enhanced user experience and streamlined travel coordination capabilities.',
+    text: 'Comprehensive travel planning platform with real-time updates and seamless API integrations. Enhanced cross-platform user experience and streamlined travel coordination capabilities.',
     hyperlink: 'https://eventr.softpauer.com/'
   }
 ];
@@ -88,17 +88,17 @@ const servicesData = [
   {
     icon: <CodeIcon height={32} width={32} />,
     title: 'Full-Stack Development',
-    text: 'End-to-end web application development using modern technologies like React, TypeScript, and Node.js with GraphQL APIs.'
+    text: 'End-to-end web application development using React, TypeScript, Node.js, GraphQL APIs, and SQL databases with cloud deployment.'
   },
   {
     icon: <GameIcon height={32} width={32} />,
     title: 'VR/AR Development',
-    text: 'Immersive experience creation using Unity and C#, including IoT integration and wireless communication protocols.'
+    text: 'Immersive experience creation using Unity and C#, including IoT integration, wireless communication protocols, and 3D modelling.'
   },
   {
     icon: <MonitorIcon height={32} width={32} />,
     title: 'SaaS Solutions',
-    text: 'Scalable software-as-a-service platforms with real-time data processing, analytics, and performance optimization.'
+    text: 'Scalable software-as-a-service platforms with real-time data processing, analytics, microservices architecture, and performance optimization.'
   },
   {
     icon: <UserIcon height={32} width={32} />,

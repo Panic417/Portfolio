@@ -9,13 +9,14 @@ const highlights = [
   {
     icon: <CodeIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'Full-Stack Expertise',
-    description: '3+ years delivering end-to-end solutions from React frontends to GraphQL backends'
+    description:
+      '3+ years delivering end-to-end solutions from React frontends to GraphQL backends and SQL databases'
   },
   {
     icon: <GameIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'VR/AR Innovation',
     description:
-      'Pioneering immersive experiences with Unity, including groundbreaking 360° camera integration'
+      'Pioneering immersive experiences with Unity and C#, including groundbreaking 360° camera integration via BLE/HTTP protocols'
   },
   {
     icon: <MonitorIcon fill="var(--brand-primary)" width={32} height={32} />,
@@ -25,8 +26,9 @@ const highlights = [
   },
   {
     icon: <UserIcon fill="var(--brand-primary)" width={32} height={32} />,
-    title: 'Leadership & Ownership',
-    description: 'Taking features from conception to deployment with direct C-suite collaboration'
+    title: 'Independent Leadership',
+    description:
+      'Taking features from conception to deployment with end-to-end ownership and direct leadership collaboration'
   }
 ];
 
@@ -39,7 +41,7 @@ export default function About() {
         </Text>
         <div className={styles.aboutSubtitle}>
           <Text variant="H2-M" style={{ color: 'var(--brand-secondary)' }}>
-            Building the future through innovative technology
+            Building innovative technology solutions
           </Text>
         </div>
       </div>
@@ -49,8 +51,7 @@ export default function About() {
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
             I'm a passionate full-stack developer with 3+ years of experience in web, software, and
             VR development. I have a proven track record of delivering innovative SaaS solutions, VR
-            applications, and modern web platforms, with expertise in React, TypeScript, and
-            cutting-edge technologies.
+            applications, and modern web platforms, with expertise in React, TypeScript and Node.js
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
@@ -63,32 +64,34 @@ export default function About() {
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
             Previously at <span style={{ color: 'var(--brand-primary)' }}>SoftPauer</span>, I
-            pioneered VR development projects, including the groundbreaking
+            pioneered VR development projects, including the
             <span style={{ color: 'var(--brand-primary)' }}> PauerView system</span> - a Unity VR
             application with real-time 360° camera integration via BLE and HTTP protocols. This
             innovative solution surpassed industry standards and remained unmatched by competitors,
-            demonstrating my ability to solve complex technical challenges.
+            demonstrating my ability to solve complex technical challenges through cutting-edge
+            technology integration.
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-            My technical expertise spans enterprise React development, legacy system modernization
-            (including 4K+ display support), database optimization, and performance engineering.
-            I've successfully delivered solutions serving thousands of users across multiple
-            industries.
+            My technical expertise spans enterprise React development, GraphQL and REST API design,
+            database optimization with MySQL, legacy system modernization (including 4K+ display
+            support), cloud deployment with Docker, and performance engineering across full-stack
+            applications. I've successfully delivered solutions serving thousands of users across
+            multiple industries.
+          </Text>
+
+          <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
+            With a BSc Computer Science (2:1) from Oxford Brookes University, I combine academic
+            foundation with practical expertise in modern development practices including
+            Test-Driven Development, CI/CD pipelines, and agile methodologies.
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
             What drives me is the intersection of cutting-edge technology and real-world problem
             solving. Whether it's optimizing real-time sports data processing, creating immersive VR
-            training experiences, or modernizing enterprise software systems, I'm passionate about
-            building solutions that make a meaningful impact through innovative technology
-            integration.
-          </Text>
-
-          <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-            I specialize in performance optimization, user experience enhancement, and bringing
-            complex technical visions to life through clean, maintainable code and scalable
-            architecture.
+            training experiences, modernizing enterprise software systems, or building scalable
+            microservices architectures, I'm passionate about delivering solutions that make a
+            meaningful impact through innovative technology and clean, maintainable code.
           </Text>
         </div>
 

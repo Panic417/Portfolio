@@ -21,10 +21,10 @@ const workExperienceData: WorkExperienceItem[] = [
     description:
       'Building next-generation sports analytics platform serving professional athletes and teams worldwide using React, TypeScript, and GraphQL.',
     achievements: [
-      'Delivered full-stack features across React (TypeScript), GraphQL, and SQL for subscription-based SaaS platform used by elite sports organisations',
-      'Took ownership of features end-to-end: requirements, development, testing, and release, often working independently with minimal oversight',
+      'Delivered full-stack features across React (TypeScript), GraphQL, and SQL for SaaS platform used by elite sports organisations',
+      'Took ownership of features end-to-end: requirements gathering, development, testing, and release, often working independently with minimal oversight',
       'Adapted to unfamiliar parts of the system quickly, providing reliable solutions and reducing reliance on senior developer support',
-      'Collaborated with leadership (CEO/COO) to ensure features aligned with client and industry requirements'
+      'Collaborated with leadership (CEO/COO) to ensure features aligned with client and industry requirements for professional athletes and teams'
     ],
     technologies: ['React', 'TypeScript', 'GraphQL', 'SQL', 'Node.js', 'SaaS Development']
   },
@@ -39,8 +39,8 @@ const workExperienceData: WorkExperienceItem[] = [
       'Enterprise React development - leading frontend integration projects and delivering enhanced user experiences across multiple high-profile client applications',
       'Legacy system transformation - architected and implemented resolution detection and scaling mechanisms, successfully modernising software to support 4K+ displays',
       'VR/AR innovation leadership - designed and developed immersive training simulations using Unity and C#, implementing complex multithreaded, multiplayer environments',
-      'IoT and wireless integration - pioneered VR application development with real-time 360° camera communication via WiFi and Bluetooth',
-      'Performance engineering - implemented responsive design principles and optimisation strategies across various devices and platforms'
+      'IoT and wireless integration - pioneered VR application development with real-time 360° camera communication via WiFi and Bluetooth protocols',
+      'Cross-platform development - built mobile and web applications using both custom and third-party libraries with responsive design principles'
     ],
     technologies: [
       'React',
@@ -49,8 +49,33 @@ const workExperienceData: WorkExperienceItem[] = [
       'VR/AR',
       'IoT',
       'TypeScript',
+      'JavaScript',
       'BLE/HTTP Protocols',
-      'Performance Optimization'
+      'Mobile Development',
+      'Performance Optimization',
+      '3D Graphics'
+    ]
+  },
+  {
+    company: 'Legacy Lines Tattoo Studio',
+    role: 'Co-Founder & Social Media Manager',
+    period: 'December 2023 - March 2025',
+    location: 'UK',
+    description:
+      'Founded and managed tattoo studio operations, developing business management, marketing, and social media expertise while building brand presence.',
+    achievements: [
+      'Developed comprehensive business management strategies and operational frameworks for creative studio environment',
+      'Created and executed social media marketing campaigns, building strong brand presence and customer engagement strategies',
+      'Managed customer relationships and business development initiatives, enhancing client satisfaction and retention',
+      'Applied technical problem-solving skills to streamline business processes and improve operational efficiency'
+    ],
+    technologies: [
+      'Social Media Marketing',
+      'Business Management',
+      'Customer Engagement',
+      'Brand Development',
+      'Digital Marketing',
+      'Content Creation'
     ]
   }
 ];
@@ -99,7 +124,7 @@ export default function WorkExperience() {
 
             <div className={styles.technologiesContainer}>
               <Text variant="Code-M" style={{ color: 'var(--brand-primary)', marginBottom: '8px' }}>
-                Technologies:
+                {index === 2 ? 'Skills:' : 'Technologies:'}
               </Text>
               <div className={styles.technologiesList}>
                 {experience.technologies.map((tech, techIndex) => (

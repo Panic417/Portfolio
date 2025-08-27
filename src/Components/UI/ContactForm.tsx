@@ -95,7 +95,9 @@ export default function ContactForm() {
         <Text variant="Button-U" style={{ color: 'var(--background-secondary)' }}>
           Send Message
         </Text>
-        <SendIcon fill="var(--background-primary)" width={16} height={16} />
+        <div className={styles.buttonIcon}>
+          <SendIcon fill="var(--white)" width={16} height={16} />
+        </div>
       </Button>
     </div>
   );

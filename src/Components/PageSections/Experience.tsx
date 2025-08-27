@@ -2,9 +2,9 @@ import Text from '@/Components/UI/Text';
 import styles from '@/Styles/Experience.module.css';
 
 const experienceData = [
-  { number: '8', lines: ['Programming', 'Languages'] },
-  { number: '12', lines: ['Development', 'Tools & Frameworks'] },
-  { number: '3+', lines: ['Years of', 'Experience'] }
+  { number: '12+', lines: ['Programming', 'Languages & Tools'] },
+  { number: '15+', lines: ['Development', 'Frameworks & Technologies'] },
+  { number: '3+', lines: ['Years of', 'Professional Experience'] }
 ];
 
 export default function Experience() {

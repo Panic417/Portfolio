@@ -56,9 +56,9 @@ export default function PersonalInformation() {
             Passionate full-stack developer with 3+ years of experience in web, software, and VR
             development. Proven track record of delivering innovative SaaS solutions, VR
             applications, and modern web platforms. Currently building sports analytics solutions at
-            TrainMyAthlete, with expertise in React, TypeScript, and cutting-edge technologies.
-            Specialized in performance optimization, user experience enhancement, and solving
-            complex technical challenges through innovative approaches.
+            TrainMyAthlete, with expertise in React, TypeScript, GraphQL, Unity, and cutting-edge
+            technologies. Specialized in solving complex technical challenges through innovative
+            approaches and end-to-end ownership.
           </Text>
         </div>
         <Text variant="Paragraph-M" style={{ color: 'var(--brand-secondary)' }}>

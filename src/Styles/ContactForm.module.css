@@ -12,6 +12,12 @@
   transition: transform 0.2s;
 }
 
+.buttonIcon {
+  background-color: var(--background-primary);
+  padding: 8px;
+  border-radius: 50%;
+}
+
 .button:hover {
   transform: scale(1.05);
 }
