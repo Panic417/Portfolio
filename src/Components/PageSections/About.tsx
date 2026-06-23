@@ -10,7 +10,7 @@ const highlights = [
     icon: <CodeIcon fill="var(--brand-primary)" width={32} height={32} />,
     title: 'Full-Stack Expertise',
     description:
-      '3+ years delivering end-to-end solutions from React frontends to GraphQL backends and SQL databases'
+      '4 years delivering end-to-end solutions from React frontends to GraphQL backends and SQL databases'
   },
   {
     icon: <GameIcon fill="var(--brand-primary)" width={32} height={32} />,
@@ -49,9 +49,11 @@ export default function About() {
       <div className={styles.aboutContent}>
         <div className={styles.aboutText}>
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-            I'm a passionate full-stack developer with 3+ years of experience in web, software, and
-            VR development. I have a proven track record of delivering innovative SaaS solutions, VR
-            applications, and modern web platforms, with expertise in React, TypeScript and Node.js
+            Full-stack developer with 4 years building production SaaS and immersive applications
+            end-to-end. I take features from a designer&apos;s spec to a deployed, client-facing
+            release without needing to be managed through it — strongest in React, TypeScript,
+            GraphQL and Node.js. Currently at TrainMyAthlete building sports-analytics tools used by
+            professional teams; previously at SoftPauer across web, VR and mobile.
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>
@@ -66,10 +68,9 @@ export default function About() {
             Previously at <span style={{ color: 'var(--brand-primary)' }}>SoftPauer</span>, I
             pioneered VR development projects, including the
             <span style={{ color: 'var(--brand-primary)' }}> PauerView system</span> - a Unity VR
-            application with real-time 360° camera integration via BLE and HTTP protocols. This
-            innovative solution surpassed industry standards and remained unmatched by competitors,
-            demonstrating my ability to solve complex technical challenges through cutting-edge
-            technology integration.
+            application with real-time 360° camera integration via BLE and HTTP protocols, shipped
+            to the Meta Quest Store. Building it meant solving complex technical challenges across
+            wireless media transfer, resolution detection and cross-device support.
           </Text>
 
           <Text variant="Paragraph-M" style={{ lineHeight: '1.6', color: 'var(--white)' }}>

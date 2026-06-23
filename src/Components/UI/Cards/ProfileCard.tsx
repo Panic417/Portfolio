@@ -11,8 +11,8 @@ import Button from '../Button';
 
 const downloadCV = () => {
   const link = document.createElement('a');
-  link.href = '/Files/JezYoungCV.pdf';
-  link.download = 'JezYoungCV.pdf';
+  link.href = '/Files/Jez_Young_Full_Stack_Developer_CV.pdf';
+  link.download = 'Jez_Young_Full_Stack_Developer_CV.pdf';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -27,12 +27,15 @@ const Tags: string[] = [
   'JAVASCRIPT',
   'GRAPHQL',
   'NODE.JS',
+  'NESTJS',
   'SQL',
   'MYSQL',
+  'POSTGRESQL',
+  'POSTGRAPHILE',
   'UNITY',
   'VR/AR',
   'C#',
-  'AWS',
+  'DIGITALOCEAN',
   'DOCKER',
   'IoT',
   'BLE/HTTP',
@@ -63,7 +66,7 @@ export default function ProfileCard() {
         </div>
         <div className={styles.contactItem}>
           <LocationIcon fill="var(--brand-primary)" width={16} height={16} />
-          <Text variant="Code-M">Witney, UK</Text>
+          <Text variant="Code-M">Carterton, UK</Text>
         </div>
         <div className={styles.contactItem}>
           <BriefCaseIcon fill="var(--brand-primary)" width={16} height={16} />

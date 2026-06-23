@@ -6,9 +6,23 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
+const siteTitle = 'Jez Young — Full Stack Developer (React, TypeScript, GraphQL)';
+const siteDescription =
+  'Full-stack developer specialising in React, TypeScript, GraphQL and Node.js. SaaS, VR and product engineering.';
+
 export const metadata: Metadata = {
-  title: "Jez's Portfolio",
-  description: 'Portfolio of a software developer'
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: 'website'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription
+  }
 };
 
 export default function RootLayout({

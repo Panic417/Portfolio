@@ -42,6 +42,13 @@
   padding: 24px 16px;
 }
 
+.tagsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 @media (max-width: 1024px) {
   .content {
     flex-direction: column;

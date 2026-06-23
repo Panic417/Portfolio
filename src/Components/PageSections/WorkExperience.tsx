@@ -16,7 +16,7 @@ const workExperienceData: WorkExperienceItem[] = [
   {
     company: 'Train My Athlete',
     role: 'Full Stack Developer',
-    period: 'September 2024 - Present',
+    period: 'October 2024 - Present',
     location: 'Remote, UK',
     description:
       'Building next-generation sports analytics platform serving professional athletes and teams worldwide using React, TypeScript, and GraphQL.',
@@ -31,7 +31,7 @@ const workExperienceData: WorkExperienceItem[] = [
   {
     company: 'SoftPauer',
     role: 'Software Developer',
-    period: 'July 2022 - September 2024',
+    period: 'July 2022 - October 2024',
     location: 'Bicester, UK',
     description:
       'Digital product development for market-leading apps, websites, and e-learning solutions across multiple high-profile client projects.',
@@ -54,28 +54,6 @@ const workExperienceData: WorkExperienceItem[] = [
       'Mobile Development',
       'Performance Optimization',
       '3D Graphics'
-    ]
-  },
-  {
-    company: 'Legacy Lines Tattoo Studio',
-    role: 'Co-Founder & Social Media Manager',
-    period: 'December 2023 - March 2025',
-    location: 'UK',
-    description:
-      'Founded and managed tattoo studio operations, developing business management, marketing, and social media expertise while building brand presence.',
-    achievements: [
-      'Developed comprehensive business management strategies and operational frameworks for creative studio environment',
-      'Created and executed social media marketing campaigns, building strong brand presence and customer engagement strategies',
-      'Managed customer relationships and business development initiatives, enhancing client satisfaction and retention',
-      'Applied technical problem-solving skills to streamline business processes and improve operational efficiency'
-    ],
-    technologies: [
-      'Social Media Marketing',
-      'Business Management',
-      'Customer Engagement',
-      'Brand Development',
-      'Digital Marketing',
-      'Content Creation'
     ]
   }
 ];
@@ -124,7 +102,7 @@ export default function WorkExperience() {
 
             <div className={styles.technologiesContainer}>
               <Text variant="Code-M" style={{ color: 'var(--brand-primary)', marginBottom: '8px' }}>
-                {index === 2 ? 'Skills:' : 'Technologies:'}
+                Technologies:
               </Text>
               <div className={styles.technologiesList}>
                 {experience.technologies.map((tech, techIndex) => (

@@ -49,7 +49,7 @@ export default function PersonalInformation() {
         </Text>
         <div className={styles.paragraph}>
           <Text variant="Paragraph-M">
-            Passionate full-stack developer with 3+ years of experience in web, software, and VR
+            Passionate full-stack developer with 4 years of experience in web, software, and VR
             development. Proven track record of delivering innovative SaaS solutions, VR
             applications, and modern web platforms. Currently building sports analytics solutions at
             TrainMyAthlete, with expertise in React, TypeScript, GraphQL, Unity, and cutting-edge

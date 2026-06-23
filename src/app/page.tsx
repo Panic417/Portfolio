@@ -6,7 +6,7 @@ import Module from '@/Components/PageSections/Module';
 import Topbar from '@/Components/PageSections/Topbar';
 import WorkExperience from '@/Components/PageSections/WorkExperience';
 import Card from '@/Components/UI/Cards/Card';
-import WorkCard from '@/Components/UI/Cards/WorkCard';
+import WorkCard, { WorkCardProps } from '@/Components/UI/Cards/WorkCard';
 import ContactForm from '@/Components/UI/ContactForm';
 import Skill from '@/Components/UI/Skill';
 import Colours, { IconColours } from '@/Design/Colours';
@@ -50,17 +50,18 @@ const modules = [
   }
 ];
 
-const workProjects = [
+const workProjects: WorkCardProps[] = [
   {
     imageUrl: 'Images/train-my-athlete.png',
-    title: 'Sports Analytics Platform',
-    text: 'Full-stack SaaS platform for professional sports teams using React, TypeScript, and GraphQL. Real-time athlete performance metrics with advanced data visualization.',
-    hyperlink: 'https://trainmyathlete.com'
+    title: 'Sports Analytics Platform — TrainMyAthlete',
+    text: 'Full-stack SaaS platform for professional sports teams (React, TypeScript, GraphQL) delivering real-time athlete performance metrics and data visualization. My standout work is an end-to-end Whoop wearable integration that pulls each athlete’s recovery and biometric data in automatically: athletes connect via OAuth, the system stays in sync over webhooks, and on first connect it backfills their full history. Because wearable feeds drop records in the real world, a reconciliation job runs every four hours to catch and fill anything missed — so the data is complete, not approximately complete. The result: coaches get automated, reliable, per-athlete recovery data feeding straight into their dashboards, with no manual entry.',
+    hyperlink: 'https://trainmyathlete.com',
+    tags: ['React', 'TypeScript', 'Node.js', 'GraphQL', 'Postgraphile', 'PostgreSQL', 'OAuth', 'Webhooks']
   },
   {
     imageUrl: 'Images/PV-Logo.webp',
     title: 'PauerView VR/360° Camera System',
-    text: 'Pioneering Unity VR application with wireless media transfer via BLE/HTTP protocols. Industry-first solution for real-time 360° camera connectivity with resolution detection, surpassing competitor standards.',
+    text: 'PauerView is a Unity/C# VR app I designed and shipped to the Meta Quest Store. It streams 360° photos and video directly from Insta360 and GoPro cameras to a Quest headset over BLE/HTTP — no PC required — and runs on Quest 2, 3 and Pro.',
     hyperlink: 'https://www.meta.com/experiences/6815518695227263/'
   },
   {
@@ -172,6 +173,7 @@ export default function Home() {
               title={project.title}
               text={project.text}
               hyperlink={project.hyperlink}
+              tags={project.tags}
             />
           ))}
         </div>
