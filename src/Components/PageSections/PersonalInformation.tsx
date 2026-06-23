@@ -3,25 +3,11 @@
 import Button from '@/Components/UI/Button';
 import Icon from '@/Components/UI/Icon';
 import Text from '@/Components/UI/Text';
+import { mailtoHref, profile, summary } from '@/content';
 import EmailIcon from '@/Design/Icons/Email';
 import styles from '@/Styles/PersonalInformation.module.css';
-import { useEffect, useState } from 'react';
 
 export default function PersonalInformation() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    handleResize();
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
   return (
     <div className={styles.container}>
       <div>
@@ -31,13 +17,13 @@ export default function PersonalInformation() {
         <div className={styles.headingText}>
           <Text variant={'H1-U'}>Hey</Text>
           <div>
-            <Text variant={'H1-U'}>I'm </Text>
+            <Text variant={'H1-U'}>I&apos;m </Text>
             <Text variant={'H1-U'} style={{ color: 'var(--brand-primary)' }}>
-              Jez
+              {profile.firstName}
             </Text>
             <Text variant={'H1-U'}>,</Text>
           </div>
-          <Text variant={'H1-U'}>Full Stack Developer</Text>
+          <Text variant={'H1-U'}>{profile.role}</Text>
         </div>
         <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
           {'</h1>'}
@@ -48,21 +34,14 @@ export default function PersonalInformation() {
           {'<p>'}
         </Text>
         <div className={styles.paragraph}>
-          <Text variant="Paragraph-M">
-            Passionate full-stack developer with 4 years of experience in web, software, and VR
-            development. Proven track record of delivering innovative SaaS solutions, VR
-            applications, and modern web platforms. Currently building sports analytics solutions at
-            TrainMyAthlete, with expertise in React, TypeScript, GraphQL, Unity, and cutting-edge
-            technologies. Specialized in solving complex technical challenges through innovative
-            approaches and end-to-end ownership.
-          </Text>
+          <Text variant="Paragraph-M">{summary}</Text>
         </div>
         <Text variant="Paragraph-M" style={{ color: 'var(--brand-secondary)' }}>
           {'</p>'}
         </Text>
         <Button
           onClick={() => {
-            window.location.href = 'mailto:jezryoung669@gmail.com';
+            window.location.href = mailtoHref;
           }}
           className={styles.talkContainer}
           style={{

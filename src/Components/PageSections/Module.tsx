@@ -1,20 +1,15 @@
 'use client';
 
+import { NavSection } from '@/content';
 import ScrollIcon from '@/Design/Icons/Scroll';
 import styles from '@/Styles/Module.module.css';
 import { ReactNode, useEffect, useRef } from 'react';
-import Icon from '../UI/Icon';
 import Text from '../UI/Text';
-
-export interface Content {
-  contentTitle: string;
-  contentText: string;
-}
 
 interface Props {
   id: string;
   scroll?: boolean;
-  content?: Content;
+  content?: NavSection;
   children?: ReactNode;
   backgroundColour?: string;
   backgroundImageUrl?: string;

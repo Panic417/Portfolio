@@ -1,68 +1,13 @@
 import Tag from '@/Components/UI/Tag';
 import Text from '@/Components/UI/Text';
+import { roles } from '@/content';
 import styles from '@/Styles/WorkExperience.module.css';
-
-interface WorkExperienceItem {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  description: string;
-  achievements: string[];
-  technologies: string[];
-}
-
-const workExperienceData: WorkExperienceItem[] = [
-  {
-    company: 'Train My Athlete',
-    role: 'Full Stack Developer',
-    period: 'October 2024 - Present',
-    location: 'Remote, UK',
-    description:
-      'Building next-generation sports analytics platform serving professional athletes and teams worldwide using React, TypeScript, and GraphQL.',
-    achievements: [
-      'Delivered full-stack features across React (TypeScript), GraphQL, and SQL for SaaS platform used by elite sports organisations',
-      'Took ownership of features end-to-end: requirements gathering, development, testing, and release, often working independently with minimal oversight',
-      'Adapted to unfamiliar parts of the system quickly, providing reliable solutions and reducing reliance on senior developer support',
-      'Collaborated with leadership (CEO/COO) to ensure features aligned with client and industry requirements for professional athletes and teams'
-    ],
-    technologies: ['React', 'TypeScript', 'GraphQL', 'SQL', 'Node.js', 'SaaS Development']
-  },
-  {
-    company: 'SoftPauer',
-    role: 'Software Developer',
-    period: 'July 2022 - October 2024',
-    location: 'Bicester, UK',
-    description:
-      'Digital product development for market-leading apps, websites, and e-learning solutions across multiple high-profile client projects.',
-    achievements: [
-      'Enterprise React development - leading frontend integration projects and delivering enhanced user experiences across multiple high-profile client applications',
-      'Legacy system transformation - architected and implemented resolution detection and scaling mechanisms, successfully modernising software to support 4K+ displays',
-      'VR/AR innovation leadership - designed and developed immersive training simulations using Unity and C#, implementing complex multithreaded, multiplayer environments',
-      'IoT and wireless integration - pioneered VR application development with real-time 360° camera communication via WiFi and Bluetooth protocols',
-      'Cross-platform development - built mobile and web applications using both custom and third-party libraries with responsive design principles'
-    ],
-    technologies: [
-      'React',
-      'Unity',
-      'C#',
-      'VR/AR',
-      'IoT',
-      'TypeScript',
-      'JavaScript',
-      'BLE/HTTP Protocols',
-      'Mobile Development',
-      'Performance Optimization',
-      '3D Graphics'
-    ]
-  }
-];
 
 export default function WorkExperience() {
   return (
     <div className={styles.workExperienceContainer}>
-      {workExperienceData.map((experience, index) => (
-        <div key={index} className={styles.experienceCard}>
+      {roles.map((experience) => (
+        <div key={experience.company} className={styles.experienceCard}>
           <div className={styles.experienceHeader}>
             <div className={styles.companyInfo}>
               <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
@@ -88,8 +33,8 @@ export default function WorkExperience() {
                 style={{ color: 'var(--brand-primary)', marginBottom: '12px' }}>
                 Key Achievements:
               </Text>
-              {experience.achievements.map((achievement, achievementIndex) => (
-                <div key={achievementIndex} className={styles.achievementItem}>
+              {experience.achievements.map((achievement) => (
+                <div key={achievement.slice(0, 32)} className={styles.achievementItem}>
                   <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
                     •
                   </Text>
@@ -105,8 +50,8 @@ export default function WorkExperience() {
                 Technologies:
               </Text>
               <div className={styles.technologiesList}>
-                {experience.technologies.map((tech, techIndex) => (
-                  <Tag key={techIndex} colour="var(--grey)">
+                {experience.technologies.map((tech) => (
+                  <Tag key={tech} colour="var(--grey)">
                     <Text variant="Code-M" style={{ color: 'var(--white)' }}>
                       {tech}
                     </Text>

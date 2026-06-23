@@ -1,17 +1,16 @@
+'use client';
+
 import Text from '@/Components/UI/Text';
+import { NavSection } from '@/content';
 import styles from '@/Styles/Topbar.module.css';
-import { Content } from './Module';
 
 interface Props {
-  modules: Content[];
+  sections: NavSection[];
 }
 
-export default function Topbar(props: Props) {
+export default function Topbar({ sections }: Props) {
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -23,9 +22,9 @@ export default function Topbar(props: Props) {
         <Text variant="Logo-M">Jez Young</Text>
       </div>
       <div className={styles.navLinks}>
-        {props.modules.map((module, index) => (
-          <button key={index} onClick={() => scrollToSection(module.contentTitle)}>
-            <Text variant={'Menu-M'}>{module.contentTitle}</Text>
+        {sections.map((section) => (
+          <button key={section.contentTitle} onClick={() => scrollToSection(section.contentTitle)}>
+            <Text variant={'Menu-M'}>{section.contentTitle}</Text>
           </button>
         ))}
       </div>

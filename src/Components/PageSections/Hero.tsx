@@ -1,24 +1,14 @@
+'use client';
+
 import ProfileCard from '@/Components/UI/Cards/ProfileCard';
+import useIsMobile from '@/hooks/useIsMobile';
 import styles from '@/Styles/Hero.module.css';
-import { useEffect, useState } from 'react';
 import Text from '../UI/Text';
 import Experience from './Experience';
 import PersonalInformation from './PersonalInformation';
 
 export default function Hero() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    handleResize();
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
+  const isMobile = useIsMobile();
 
   return (
     <div className={styles.heroContainer}>

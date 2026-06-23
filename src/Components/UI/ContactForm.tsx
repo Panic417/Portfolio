@@ -1,9 +1,10 @@
+'use client';
+
 import SendIcon from '@/Design/Icons/Send';
 import styles from '@/Styles/ContactForm.module.css';
 import DOMPurify from 'dompurify';
 import { useState } from 'react';
 import Button from './Button';
-import Icon from './Icon';
 import Text from './Text';
 import TextField from './TextField';
 
@@ -29,9 +30,9 @@ export default function ContactForm() {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            email: email,
-            name: name,
-            message: message
+            email: sanitizeInput(email),
+            name: sanitizeInput(name),
+            message: sanitizeInput(message)
           })
         });
         if (response.ok) {
