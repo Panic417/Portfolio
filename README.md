@@ -198,10 +198,9 @@ The project can be deployed on any platform that supports Next.js:
 
 ## 📞 Contact
 
-- **Email**: jezryoung669@gmail.com
 - **LinkedIn**: [linkedin.com/in/jezyoung](https://linkedin.com/in/jezyoung)
 - **Portfolio**: [jezy.vercel.app](https://jezy.vercel.app)
 
 ---
 
-Made with ❤️ by [Jez Young](https://jezy.vercel.app)
+Made by [Jez Young](https://jezy.vercel.app)
