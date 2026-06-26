@@ -55,6 +55,20 @@
   align-items: center;
 }
 
+.contactLink {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.contactLink:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+  text-decoration-color: var(--brand-primary);
+}
+
 .tagsContainer {
   display: flex;
   flex-wrap: wrap;

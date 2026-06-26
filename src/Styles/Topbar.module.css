@@ -30,7 +30,19 @@
 .navLinks {
   display: flex;
   gap: 32px;
-  align-items: start;
+  align-items: center;
+}
+
+.iconLink {
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  opacity: 0.85;
+}
+
+.iconLink:hover {
+  transform: scale(1.1);
+  opacity: 1;
 }
 
 @media (max-width: 1024px) {

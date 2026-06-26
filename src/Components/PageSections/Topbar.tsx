@@ -1,7 +1,8 @@
 'use client';
 
 import Text from '@/Components/UI/Text';
-import { NavSection } from '@/content';
+import { NavSection, profile } from '@/content';
+import GitHubIcon from '@/Design/Icons/GitHub';
 import styles from '@/Styles/Topbar.module.css';
 
 interface Props {
@@ -27,6 +28,14 @@ export default function Topbar({ sections }: Props) {
             <Text variant={'Menu-M'}>{section.contentTitle}</Text>
           </button>
         ))}
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          className={styles.iconLink}>
+          <GitHubIcon width={24} height={24} fill="var(--white)" />
+        </a>
       </div>
     </div>
   );

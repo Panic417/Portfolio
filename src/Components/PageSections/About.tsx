@@ -3,25 +3,17 @@ import {
   aboutHeading,
   aboutHighlights,
   aboutParagraphs,
-  aboutSubtitle,
-  highlights
+  highlights,
+  howIWorkHeading,
+  nowHeading,
+  nowItems,
+  principles
 } from '@/content';
 import styles from '@/Styles/About.module.css';
 
 export default function About() {
   return (
     <div className={styles.aboutContainer}>
-      <div className={styles.aboutHeader}>
-        <Text variant="H1-U" style={{ color: 'var(--brand-primary)' }}>
-          {aboutHeading}
-        </Text>
-        <div className={styles.aboutSubtitle}>
-          <Text variant="H2-M" style={{ color: 'var(--brand-secondary)' }}>
-            {aboutSubtitle}
-          </Text>
-        </div>
-      </div>
-
       <div className={styles.aboutContent}>
         <div className={styles.aboutText}>
           {aboutParagraphs.map((paragraph) => (
@@ -52,6 +44,40 @@ export default function About() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className={styles.howIWork}>
+          <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
+            {howIWorkHeading}
+          </Text>
+          <div className={styles.principlesGrid}>
+            {principles.map((principle) => (
+              <div key={principle.title} className={styles.principleCard}>
+                <Text variant="Menu-M" style={{ color: 'var(--brand-secondary)' }}>
+                  {principle.title}
+                </Text>
+                <Text variant="Code-M" style={{ color: 'var(--white)' }}>
+                  {principle.text}
+                </Text>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.now}>
+          <div className={styles.nowHeader}>
+            <span className={styles.nowDot} />
+            <Text variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
+              {nowHeading}
+            </Text>
+          </div>
+          <div className={styles.nowList}>
+            {nowItems.map((item) => (
+              <Text key={item.slice(0, 24)} variant="Code-M" style={{ color: 'var(--white)' }}>
+                • {item}
+              </Text>
+            ))}
+          </div>
         </div>
       </div>
     </div>

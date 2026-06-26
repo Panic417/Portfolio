@@ -6,6 +6,7 @@ import { profile, profileTags } from '@/content';
 import BriefCaseIcon from '@/Design/Icons/BriefCase';
 import DownloadIcon from '@/Design/Icons/Download';
 import EmailIcon from '@/Design/Icons/Email';
+import GitHubIcon from '@/Design/Icons/GitHub';
 import LocationIcon from '@/Design/Icons/Location';
 import styles from '@/Styles/ProfileCard.module.css';
 import Button from '../Button';
@@ -44,6 +45,14 @@ export default function ProfileCard() {
           <BriefCaseIcon fill="var(--brand-primary)" width={16} height={16} />
           <Text variant="Code-M">{profile.availability}</Text>
         </div>
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.contactLink}>
+          <GitHubIcon fill="var(--brand-primary)" width={16} height={16} />
+          <Text variant="Code-M">github.com/Panic417</Text>
+        </a>
         <div className={styles.tagsContainer}>
           {profileTags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>

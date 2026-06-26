@@ -64,6 +64,12 @@
   align-items: center;
 }
 
+.workModuleContent {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
 .workCardContainer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(32px, 624px));

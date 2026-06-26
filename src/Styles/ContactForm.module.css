@@ -29,6 +29,23 @@
   align-items: center;
 }
 
+.statusSuccess {
+  margin-top: -32px;
+  padding: 12px 24px;
+  border-radius: 24px;
+  background-color: var(--brand-primary);
+  text-align: center;
+}
+
+.statusError {
+  margin-top: -32px;
+  padding: 12px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--red);
+  background-color: rgba(229, 38, 38, 0.12);
+  text-align: center;
+}
+
 .senderInfo {
   display: flex;
   gap: 128px;

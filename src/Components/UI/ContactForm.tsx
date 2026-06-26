@@ -1,5 +1,6 @@
 'use client';
 
+import { profile } from '@/content';
 import SendIcon from '@/Design/Icons/Send';
 import styles from '@/Styles/ContactForm.module.css';
 import DOMPurify from 'dompurify';
@@ -8,11 +9,14 @@ import Button from './Button';
 import Text from './Text';
 import TextField from './TextField';
 
+type Status = 'idle' | 'sending' | 'success' | 'error';
+
 export default function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<Status>('idle');
 
   function validateEmail(email: string) {
     const regexp = new RegExp(
@@ -22,30 +26,31 @@ export default function ContactForm() {
   }
 
   async function sendMessage() {
-    if (validate()) {
-      try {
-        const response = await fetch('/api/email', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            email: sanitizeInput(email),
-            name: sanitizeInput(name),
-            message: sanitizeInput(message)
-          })
-        });
-        if (response.ok) {
-          alert('Message sent successfully!');
-          setName('');
-          setEmail('');
-          setMessage('');
-        } else {
-          alert('An error occurred. Please try again later.');
-        }
-      } catch (e) {
-        alert('An error occurred. Please try again later.');
+    if (!validate()) return;
+
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email: sanitizeInput(email),
+          name: sanitizeInput(name),
+          message: sanitizeInput(message)
+        })
+      });
+      if (response.ok) {
+        setStatus('success');
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        setStatus('error');
       }
+    } catch (e) {
+      setStatus('error');
     }
   }
 
@@ -92,14 +97,33 @@ export default function ContactForm() {
         required
         placeholder="Enter your message"
       />
-      <Button className={styles.button} onClick={sendMessage}>
+      <Button
+        className={styles.button}
+        onClick={status === 'sending' ? () => {} : sendMessage}
+        style={status === 'sending' ? { opacity: 0.6, cursor: 'wait' } : undefined}>
         <Text variant="Button-U" style={{ color: 'var(--background-secondary)' }}>
-          Send Message
+          {status === 'sending' ? 'Sending…' : 'Send Message'}
         </Text>
         <div className={styles.buttonIcon}>
           <SendIcon fill="var(--white)" width={16} height={16} />
         </div>
       </Button>
+
+      {status === 'success' && (
+        <div className={styles.statusSuccess} role="status" aria-live="polite">
+          <Text variant="Code-M" style={{ color: 'var(--background-secondary)' }}>
+            Thanks, your message is on its way. I&apos;ll be in touch shortly.
+          </Text>
+        </div>
+      )}
+      {status === 'error' && (
+        <div className={styles.statusError} role="alert" aria-live="assertive">
+          <Text variant="Code-M" style={{ color: 'var(--white)' }}>
+            Something went wrong sending that. Please try again, or email me directly at{' '}
+            {profile.email}.
+          </Text>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,12 +3,48 @@
   background-color: var(--background-secondary);
   text-decoration: none;
   padding: 16px;
-  transition: transform 0.2s ease-in-out;
+  transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
   width: 100%;
+  border: 1px solid transparent;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .card:hover {
+  border-color: var(--brand-primary);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.actionPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background-color: var(--brand-primary);
+  text-decoration: none;
+  transition: transform 0.2s ease-in-out;
+}
+
+.actionSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  border: 1px solid var(--brand-primary);
+  text-decoration: none;
+  transition: transform 0.2s ease-in-out;
+}
+
+.actionPrimary:hover,
+.actionSecondary:hover {
   transform: scale(1.05);
 }
 
