@@ -1,0 +1,70 @@
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 32px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--grey);
+  border-radius: 16px;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--grey);
+  background-color: var(--background-primary);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--brand-primary);
+  transform: translateY(-2px);
+}
+
+.chipActive {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.result {
+  margin-top: 8px;
+  padding: 16px 20px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  background-color: var(--background-primary);
+  border: 1px dashed var(--grey);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .explorer {
+    padding: 24px;
+  }
+
+  .groups {
+    grid-template-columns: 1fr;
+  }
+}
