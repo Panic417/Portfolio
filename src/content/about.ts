@@ -4,11 +4,6 @@ import MonitorIcon from '@/Design/Icons/Monitor';
 import UserIcon from '@/Design/Icons/User';
 import { Highlight, Principle } from './types';
 
-/**
- * About paragraphs, drawn directly from the CV. Kept factual — concrete roles,
- * systems and outcomes rather than marketing claims. The first paragraph is
- * deliberately worded differently from the hero summary so the two don't repeat.
- */
 export const aboutParagraphs: string[] = [
   "I'm a full-stack developer with four years shipping production software end to end. Day to " +
     "day I'm strongest in React, TypeScript, GraphQL and Node.js, and I'm used to owning a " +
@@ -36,10 +31,8 @@ export const aboutParagraphs: string[] = [
     '3D printing, game development and VR/AR, and I am constantly learning about current AI developments.'
 ];
 
-/** Names highlighted (recoloured) within the About paragraphs. */
-export const aboutHighlights: string[] = ['TrainMyAthlete', 'SoftPauer', 'PauerView'];
+export const aboutHighlights: string[] = ['TrainMyAthlete', 'SoftPauer', 'PauerView', 'EventR'];
 
-/** The four icon-led highlight cards beside the About text. */
 export const highlights: Highlight[] = [
   {
     icon: CodeIcon,
@@ -69,11 +62,6 @@ export const highlights: Highlight[] = [
 
 export const howIWorkHeading = 'How I Work';
 
-/**
- * The "how I work" principles the nav promises. Drawn from how I actually
- * operate day to day rather than aspirational claims — including how I get
- * up to speed in a codebase I didn't write.
- */
 export const principles: Principle[] = [
   {
     title: 'Own it end to end',
@@ -105,7 +93,6 @@ export const principles: Principle[] = [
 
 export const nowHeading = 'Currently';
 
-/** Short, present-tense "now" lines — kept current, not a changelog. */
 export const nowItems: string[] = [
   'Building athlete-monitoring features and integrations on a live sports-science SaaS at TrainMyAthlete.',
   'Building a web app for small creator businesses',

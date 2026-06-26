@@ -1,10 +1,5 @@
 import { Project } from './types';
 
-/**
- * Featured projects shown in the Work section. Copy here is product-first —
- * what the thing is and my headline role — to avoid repeating the achievement
- * bullets in the Experience section.
- */
 export const projects: Project[] = [
   {
     imageUrl: 'Images/train-my-athlete.png',
@@ -46,6 +41,31 @@ export const projects: Project[] = [
     demoUrl: 'https://pauerview.softpauer.com/wp-content/uploads/2024/04/V1.0-Release.mp4',
     demoLabel: 'Watch the release demo',
     tags: ['Unity', 'C#', 'VR/AR', 'BLE/HTTP', 'IoT integration', 'Git']
+  },
+  {
+    imageUrl: '',
+    title: 'Paracausal Archive',
+    subtitle: 'Destiny Lore Knowledge Graph',
+    text:
+      "A personal project: a knowledge graph and reading companion for Destiny's lore corpus (~2,500 entries). " +
+      'A Python pipeline crawls Ishtar Collective, extracts entities (characters, factions, themes, locations), ' +
+      'and feeds a Claude AI step that writes per-entry summaries and synthesised character profiles back into ' +
+      'a markdown vault. A Next.js web app surfaces the vault as a browsable site with full-text search ' +
+      '(Meilisearch), a visual co-appearance graph (Neo4j), and a chronological timeline.',
+    repoUrl: 'https://github.com/Panic417/paracausal-archive',
+    tags: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Python',
+      'Neo4j',
+      'Meilisearch',
+      'Claude AI',
+      'Docker',
+      'Markdown',
+      'Git'
+    ]
   },
   {
     imageUrl: 'Images/EventR-logo.webp',
