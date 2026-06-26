@@ -108,7 +108,7 @@ Visit the live site: [jezy.vercel.app](https://jezy.vercel.app)
 │       ├── Text.tsx
 │       └── TextField.tsx
 ├── Design/
-│   ├── Colours.ts                  # Color palette and theme
+│   ├── Colours.ts                  # Colour palette and theme
 │   ├── FontStyles.ts               # Typography system
 │   └── Icons/                      # SVG icon components
 ├── Styles/                         # CSS Module files
@@ -159,7 +159,7 @@ The contact form uses Gmail SMTP. To set up email functionality:
 
 ### Customization
 
-- **Colors**: Modify `Design/Colours.ts` and CSS variables in `globals.css`
+- **Colours**: Modify `Design/Colours.ts` and CSS variables in `globals.css`
 - **Fonts**: Update `Design/FontStyles.ts` and font imports
 - **Content**: Edit the data arrays in `page.tsx` for projects, skills, and experience
 
