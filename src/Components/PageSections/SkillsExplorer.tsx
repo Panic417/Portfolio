@@ -5,10 +5,6 @@ import { projects, roles, skillGroups } from '@/content';
 import styles from '@/Styles/SkillsExplorer.module.css';
 import { useMemo, useState } from 'react';
 
-/**
- * Loose match so "Node.js" lines up with "NODE.JS", "node js" etc. Keeps `+`
- * and `#` so "C#" and "C++" stay distinct rather than both collapsing to "c".
- */
 const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9+#]/g, '');
 
 interface Usage {

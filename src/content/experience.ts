@@ -1,6 +1,5 @@
 import { Role, Stat } from './types';
 
-/** Headline figures shown in the hero stats row. */
 export const stats: Stat[] = [
   { number: '50+', lines: ['Features Shipped', 'at TrainMyAthlete'] },
   { number: '30+', lines: ['Professional Sports', 'Organisations'] },
@@ -8,7 +7,6 @@ export const stats: Stat[] = [
   { number: '4', lines: ['Years Professional', 'Experience'] }
 ];
 
-/** Work history, most recent first — sourced from the CV. */
 export const roles: Role[] = [
   {
     company: 'TrainMyAthlete',

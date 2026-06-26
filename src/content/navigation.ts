@@ -1,9 +1,5 @@
 import { NavSection } from './types';
 
-/**
- * The page sections, in order. Used by the top bar for navigation and by each
- * Module for its header. `contentTitle` doubles as the DOM id scrolled to.
- */
 export const navSections: NavSection[] = [
   {
     contentTitle: 'About',

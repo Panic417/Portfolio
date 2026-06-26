@@ -6,7 +6,6 @@ interface Props {
   heading: string;
   intro: string;
   steps: PipelineStep[];
-  /** When true, nodes are numbered (a sequential process rather than a range). */
   numbered?: boolean;
 }
 

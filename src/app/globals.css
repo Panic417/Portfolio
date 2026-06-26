@@ -45,10 +45,9 @@ body {
 .default-white-text {
   color: var(
     --white
-  ) !important; /* Use important to ensure the default color applies unless overridden */
+  ) !important;
 }
 
-/* Hide scrollbars for the entire document */
 html,
 body {
   overflow-x: hidden;

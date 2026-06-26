@@ -14,11 +14,6 @@ import TsIcon from '@/Design/SkillIcons/Ts';
 import UnityIcon from '@/Design/SkillIcons/Unity';
 import { Service, SkillGroup, Technology } from './types';
 
-/**
- * The full skill set, grouped — the single source of truth, mirrored from the
- * CV. The hero tags and the icon grid below are curated highlights drawn from
- * this list, so nothing in one contradicts the other.
- */
 export const skillGroups: SkillGroup[] = [
   {
     label: 'Languages',
@@ -64,7 +59,6 @@ export const skillGroups: SkillGroup[] = [
   }
 ];
 
-/** Core technologies shown in the skills grid. */
 export const technologies: Technology[] = [
   { icon: ReactIcon, name: 'React', colour: IconColours.react },
   { icon: TsIcon, name: 'TypeScript', colour: IconColours.ts },
@@ -78,7 +72,6 @@ export const technologies: Technology[] = [
   { icon: BlenderIcon, name: 'Blender', colour: IconColours.blender }
 ];
 
-/** Capability cards shown alongside the skills grid. */
 export const services: Service[] = [
   {
     icon: CodeIcon,

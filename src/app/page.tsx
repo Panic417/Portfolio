@@ -34,7 +34,6 @@ export default function Home() {
 
       <Hero />
 
-      {/* About Section */}
       <Module
         id="About"
         scroll
@@ -44,7 +43,6 @@ export default function Home() {
         <About />
       </Module>
 
-      {/* Experience Section */}
       <Module
         id="Experience"
         scroll
@@ -54,7 +52,6 @@ export default function Home() {
         <WorkExperience />
       </Module>
 
-      {/* Skills Section */}
       <Module
         id="Skills"
         scroll
@@ -77,7 +74,6 @@ export default function Home() {
         </div>
       </Module>
 
-      {/* Work/Projects Section */}
       <Module
         id="Work"
         scroll
@@ -99,7 +95,6 @@ export default function Home() {
         </div>
       </Module>
 
-      {/* Contact Section */}
       <Module id="Contact" content={contactNav} backgroundColour="var(--background-primary)">
         <ContactForm />
       </Module>

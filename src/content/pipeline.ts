@@ -1,9 +1,5 @@
 import { PipelineStep } from './types';
 
-/**
- * The "range" spectrum — one line showing how far the same person reaches,
- * from a tuned database query out to pixels on a VR headset.
- */
 export const rangeHeading = 'From PostgreSQL to a VR headset';
 export const rangeIntro =
   'The same set of hands across the whole path. I’ve shipped at every stage of this line';
@@ -17,10 +13,6 @@ export const rangeFlow: PipelineStep[] = [
   { label: 'Quest headset', detail: '360° media rendered correctly on-device' }
 ];
 
-/**
- * How PauerView streams 360° media to a headset. Describes the general
- * engineering approach (not any proprietary SoftPauer code).
- */
 export const pauerviewHeading = 'How PauerView streams 360° to a headset';
 export const pauerviewIntro =
   'A camera has no PC in the loop, so the headset has to discover it, pull the media, and render ' +

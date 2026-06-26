@@ -1,5 +1,3 @@
-/* About.module.css */
-
 .aboutContainer {
   display: flex;
   flex-direction: column;
@@ -141,7 +139,6 @@
   gap: 10px;
 }
 
-/* Responsive Design */
 @media (max-width: 1024px) {
   .aboutContainer {
     gap: 32px;
