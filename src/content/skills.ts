@@ -12,7 +12,57 @@ import NodeIcon from '@/Design/SkillIcons/Node';
 import ReactIcon from '@/Design/SkillIcons/React';
 import TsIcon from '@/Design/SkillIcons/Ts';
 import UnityIcon from '@/Design/SkillIcons/Unity';
-import { Service, Technology } from './types';
+import { Service, SkillGroup, Technology } from './types';
+
+/**
+ * The full skill set, grouped — the single source of truth, mirrored from the
+ * CV. The hero tags and the icon grid below are curated highlights drawn from
+ * this list, so nothing in one contradicts the other.
+ */
+export const skillGroups: SkillGroup[] = [
+  {
+    label: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'SQL', 'C#', 'PHP', 'Python', 'Java', 'C++']
+  },
+  {
+    label: 'Frontend',
+    skills: ['React', 'Next.js', 'HTML', 'CSS', 'Responsive Design', 'Material-UI']
+  },
+  {
+    label: 'Backend & APIs',
+    skills: [
+      'Node.js',
+      'NestJS',
+      'GraphQL',
+      'Postgraphile',
+      'REST',
+      'Microservices',
+      'Webhooks',
+      'OAuth'
+    ]
+  },
+  {
+    label: 'Databases',
+    skills: ['PostgreSQL', 'MySQL', 'Data modelling']
+  },
+  {
+    label: 'DevOps & Infra',
+    skills: [
+      'Docker',
+      'Git',
+      'GitHub',
+      'GitLab',
+      'CI/CD',
+      'DigitalOcean',
+      'Signed-URL delivery',
+      'KMS encryption'
+    ]
+  },
+  {
+    label: 'Specialised',
+    skills: ['Unity', 'VR/AR', 'BLE/HTTP', 'IoT integration', 'Blender', '3D graphics']
+  }
+];
 
 /** Core technologies shown in the skills grid. */
 export const technologies: Technology[] = [
@@ -48,6 +98,6 @@ export const services: Service[] = [
   {
     icon: UserIcon,
     title: 'System Modernisation',
-    text: 'Upgrading and tuning existing systems — PostgreSQL query optimisation, 4K+ display scaling and feature work in inherited codebases.'
+    text: 'Upgrading and tuning existing systems: PostgreSQL query optimisation, 4K+ display scaling and feature work in inherited codebases.'
   }
 ];

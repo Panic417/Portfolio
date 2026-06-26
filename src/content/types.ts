@@ -1,5 +1,5 @@
-import { ComponentType } from 'react';
 import { IconProps } from '@/Components/UI/Icon';
+import { ComponentType } from 'react';
 
 /** An SVG icon component (e.g. ReactIcon, CodeIcon) referenced by the content layer. */
 export type IconComponent = ComponentType<IconProps>;
@@ -38,8 +38,15 @@ export interface Role {
 export interface Project {
   imageUrl: string;
   title: string;
+  subtitle?: string;
   text: string;
+  /** Primary link — usually the live product. */
   hyperlink?: string;
+  /** Optional demo video / walkthrough (may live on a third-party domain). */
+  demoUrl?: string;
+  demoLabel?: string;
+  /** Optional public source link. */
+  repoUrl?: string;
   tags?: string[];
 }
 
@@ -50,9 +57,27 @@ export interface Technology {
   colour: string;
 }
 
+/** A grouped set of skills, used by the interactive skills explorer. */
+export interface SkillGroup {
+  label: string;
+  skills: string[];
+}
+
 /** A service / capability card. */
 export interface Service {
   icon: IconComponent;
   title: string;
   text: string;
+}
+
+/** A single principle in the "How I work" list. */
+export interface Principle {
+  title: string;
+  text: string;
+}
+
+/** One node in a left-to-right pipeline / range diagram. */
+export interface PipelineStep {
+  label: string;
+  detail: string;
 }
