@@ -42,8 +42,8 @@ Visit the live site: [jezy.vercel.app](https://jezy.vercel.app)
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/yourusername/portfolio.git
-   cd portfolio
+   git clone https://github.com/Panic417/Portfolio.git
+   cd Portfolio
    ```
 
 2. **Install dependencies**

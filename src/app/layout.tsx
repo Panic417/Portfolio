@@ -8,7 +8,8 @@ const inter = Inter({ subsets: ['latin'] });
 
 const siteTitle = 'Jez Young — Full Stack Developer (React, TypeScript, GraphQL)';
 const siteDescription =
-  'Full-stack developer specialising in React, TypeScript, GraphQL and Node.js. SaaS, VR and product engineering.';
+  'Full-stack developer (React, TypeScript, GraphQL, Node.js) who also ships VR — production SaaS ' +
+  'and a Unity/C# app live on the Meta Quest Store.';
 
 export const metadata: Metadata = {
   title: siteTitle,
