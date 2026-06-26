@@ -14,6 +14,9 @@ const siteDescription =
 export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
+  icons: {
+    icon: '/favicon.svg'
+  },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
