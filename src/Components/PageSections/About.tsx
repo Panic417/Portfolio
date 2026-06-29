@@ -1,6 +1,5 @@
 import Text from '@/Components/UI/Text';
 import {
-  aboutHeading,
   aboutHighlights,
   aboutParagraphs,
   highlights,
