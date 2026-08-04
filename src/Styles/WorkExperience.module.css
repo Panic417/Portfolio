@@ -81,7 +81,7 @@
   border-radius: 12px;
   font-size: 12px;
   font-weight: medium;
-  font-family: '"IBM Plex Mono", monospace';
+  font-family: 'IBM Plex Mono', monospace;
 }
 
 .experienceCard:first-child {
