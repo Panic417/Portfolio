@@ -4,6 +4,7 @@ import { ComponentType } from 'react';
 export type IconComponent = ComponentType<IconProps>;
 
 export interface NavSection {
+  id: string;
   contentTitle: string;
   contentText: string;
 }
@@ -19,43 +20,45 @@ export interface Stat {
   lines: string[];
 }
 
+export interface Achievement {
+  title?: string;
+  text: string;
+}
+
+export interface RoleStep {
+  title: string;
+  period: string;
+}
+
 export interface Role {
   company: string;
   role: string;
   period: string;
   location: string;
-  description: string;
-  achievements: string[];
+  current?: boolean;
+  progression?: RoleStep[];
+  description: string[];
+  achievements: Achievement[];
   technologies: string[];
 }
 
 export interface Project {
-  imageUrl: string;
+  imageUrl?: string;
   title: string;
   subtitle?: string;
+  status?: string;
   text: string;
   hyperlink?: string;
+  hyperlinkLabel?: string;
   demoUrl?: string;
   demoLabel?: string;
   repoUrl?: string;
   tags?: string[];
 }
 
-export interface Technology {
-  icon: IconComponent;
-  name: string;
-  colour: string;
-}
-
 export interface SkillGroup {
   label: string;
   skills: string[];
-}
-
-export interface Service {
-  icon: IconComponent;
-  title: string;
-  text: string;
 }
 
 export interface Principle {
@@ -66,4 +69,11 @@ export interface Principle {
 export interface PipelineStep {
   label: string;
   detail: string;
+}
+
+export interface Education {
+  degree: string;
+  institution: string;
+  period: string;
+  modules: string;
 }

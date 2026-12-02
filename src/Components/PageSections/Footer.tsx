@@ -6,7 +6,7 @@ import styles from '@/Styles/Footer.module.css';
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.links}>
+      <nav className={styles.links} aria-label="Contact links">
         <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={styles.link}>
           <Text variant="Code-M" style={{ color: 'var(--white)' }}>
             LinkedIn
@@ -22,7 +22,12 @@ export default function Footer() {
             Email
           </Text>
         </a>
-      </div>
+        <a href={profile.cvPath} download={profile.cvFileName} className={styles.link}>
+          <Text variant="Code-M" style={{ color: 'var(--white)' }}>
+            Download CV
+          </Text>
+        </a>
+      </nav>
 
       <a href={profile.links.repo} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
         <GitHubIcon fill="var(--brand-primary)" width={16} height={16} />
@@ -31,8 +36,8 @@ export default function Footer() {
         </Text>
       </a>
 
-      <Text variant="Code-M" style={{ color: 'var(--white)', opacity: 0.5 }}>
-        Built with Next.js & TypeScript by {profile.name}.
+      <Text variant="Code-M" style={{ color: 'var(--white)', opacity: 0.7 }}>
+        © {new Date().getFullYear()} {profile.name} · Built with Next.js & TypeScript.
       </Text>
     </footer>
   );

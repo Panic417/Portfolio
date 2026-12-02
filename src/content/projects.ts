@@ -1,92 +1,56 @@
 import { Project } from './types';
 
+export const personalProjectsHeading = 'Personal projects';
+
 export const projects: Project[] = [
   {
-    imageUrl: 'Images/train-my-athlete.png',
-    title: 'TrainMyAthlete',
-    subtitle: 'Sports-Science SaaS',
+    title: 'Encounter Lab',
+    subtitle: 'D&D encounter simulator',
+    status: 'Live · early testing with one game master',
     text:
-      'A subscription platform 30+ professional sports organisations use to track athlete ' +
-      'recovery, load and performance. I build and own features end to end on the live product ' +
-      '(React, TypeScript, GraphQL/Postgraphile). My flagship piece is a Whoop wearable ' +
-      'integration that automates per-athlete recovery data and removed manual entry entirely.',
-    hyperlink: 'https://trainmyathlete.com',
-    tags: [
-      'React',
-      'TypeScript',
-      'Node.js',
-      'GraphQL',
-      'Postgraphile',
-      'PostgreSQL',
-      'OAuth',
-      'Webhooks',
-      'REST',
-      'Docker',
-      'Git',
-      'GitHub',
-      'Signed-URL delivery',
-      'KMS encryption'
-    ]
+      'Simulates thousands of D&D fights in the browser to find monsters that give a game master ' +
+      'the fight they asked for, narrowing around 10¹² combinations with a quick estimate first. ' +
+      'Imports D&D Beyond, Foundry VTT and PDF character sheets. About 225 tests, including ' +
+      'Playwright and WCAG 2.1 AA checks.',
+    hyperlink: 'https://encounterlab.vercel.app',
+    tags: ['TypeScript', 'Next.js', 'PostgreSQL', 'Neon', 'Drizzle', 'Web Workers', 'Playwright']
   },
   {
-    imageUrl: 'Images/PV-Logo.webp',
-    title: 'PauerView',
-    subtitle: 'VR 360° Camera App',
+    title: 'Deadlock Coach',
+    subtitle: 'Local-first AI game coach',
+    status: 'In development',
     text:
-      'A Unity/C# VR app I designed and shipped to the Meta Quest Store. It pulls 360° photos and ' +
-      'video straight off Insta360 and GoPro cameras and onto a Quest headset over BLE/HTTP, no ' +
-      'PC required, and runs on Quest 2, 3 and Pro. See the diagram below for how the streaming ' +
-      'pipeline works.',
-    hyperlink: 'https://www.meta.com/experiences/6815518695227263/',
-    demoUrl: 'https://pauerview.softpauer.com/wp-content/uploads/2024/04/V1.0-Release.mp4',
-    demoLabel: 'Watch the release demo',
-    tags: ['Unity', 'C#', 'VR/AR', 'BLE/HTTP', 'IoT integration', 'Git']
+      "Turns Valve's Deadlock replays into coaching reports, judging only what the player's minimap " +
+      'could have shown. Optional AI coaching sends nothing until the player approves it, and runs ' +
+      'Claude Code in a locked-down mode. 399 tests in CI.',
+    tags: ['Python', 'SQLite', 'JavaScript', 'Claude Code']
   },
   {
-    imageUrl: '',
-    title: 'Paracausal Archive',
-    subtitle: 'Destiny Lore Knowledge Graph',
+    title: 'Dungeon Delvers Wiki',
+    subtitle: 'Campaign wiki from Obsidian notes',
+    status: 'Live · used by a tabletop group of 8–9',
     text:
-      "A personal project: a knowledge graph and reading companion for Destiny's lore corpus (~2,500 entries). " +
-      'A Python pipeline crawls Ishtar Collective, extracts entities (characters, factions, themes, locations), ' +
-      'and feeds a Claude AI step that writes per-entry summaries and synthesised character profiles back into ' +
-      'a markdown vault. A Next.js web app surfaces the vault as a browsable site with full-text search ' +
-      '(Meilisearch), a visual co-appearance graph (Neo4j), and a chronological timeline.',
-    repoUrl: 'https://github.com/Panic417/paracausal-archive',
-    tags: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'Python',
-      'Neo4j',
-      'Meilisearch',
-      'Claude AI',
-      'Docker',
-      'Markdown',
-      'Git'
-    ]
-  },
-  {
-    imageUrl: 'Images/EventR-logo.webp',
-    title: 'EventR',
-    subtitle: 'Team-Logistics Platform',
-    text:
-      'A team-logistics and travel-planning product. At SoftPauer I delivered full-stack screens ' +
-      'for it: real-time features built to designer specs across a NestJS microservices backend ' +
-      'and a React-in-webview hybrid mobile app.',
-    hyperlink: 'https://eventr.softpauer.com/',
-    tags: [
-      'React',
-      'NestJS',
-      'Microservices',
-      'TypeScript',
-      'Material-UI',
-      'Responsive Design',
-      'Node.js',
-      'REST',
-      'MySQL',
-      'Git'
-    ]
+      "A static wiki built from a D&D campaign's Obsidian notes, with search, backlinks, a link graph " +
+      'and a map. The build fails if any personal data slips through. 112 tests.',
+    hyperlink: 'https://dungeon-delvers-wiki.vercel.app',
+    tags: ['Next.js', 'React', 'TypeScript', 'Vitest']
   }
 ];
+
+export const featuredWorkHeading = 'Professional highlight';
+
+export const featuredWork: Project = {
+  imageUrl: 'Images/PV-Logo.webp',
+  title: 'PauerView',
+  subtitle: 'VR 360° camera app · built at SoftPauer',
+  status: 'Sole engineer',
+  text:
+    'A Meta Quest app that streams 360° video from Insta360 and GoPro cameras over BLE and Wi-Fi ' +
+    "with no PC, which meant working out the BLE communication and the cameras' proprietary file " +
+    'formats.',
+  hyperlink: 'https://www.meta.com/experiences/6815518695227263/',
+  hyperlinkLabel: 'View on the Meta store',
+  demoUrl: 'https://pauerview.softpauer.com/wp-content/uploads/2024/04/V1.0-Release.mp4',
+  demoLabel: 'Watch the release demo',
+  tags: ['Unity', 'C#', 'VR', 'BLE']
+};

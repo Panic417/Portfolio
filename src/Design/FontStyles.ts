@@ -1,101 +1,99 @@
-import '@fontsource/ibm-plex-mono';
-
 export const UbuntuFontStyles = {
   'BG Text-U': {
-    fontWeight: 'regular',
-    fontSize: '117px',
-    lineHeight: '134px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontWeight: 400,
+    fontSize: 'clamp(44px, 9vw, 117px)',
+    lineHeight: 1.15,
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'H1-U': {
-    fontWeight: 'regular',
-    fontSize: '64px',
-    lineHeight: '72px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontWeight: 400,
+    fontSize: 'clamp(40px, 7vw, 64px)',
+    lineHeight: 1.125,
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'H2-U': {
-    fontWeight: 'regular',
+    fontWeight: 400,
     fontSize: '32px',
     lineHeight: '36px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'Button-U': {
-    fontWeight: 'regular',
+    fontWeight: 400,
     fontSize: '20px',
     lineHeight: '24px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'Article-U': {
-    fontWeight: 'light',
+    fontWeight: 300,
     fontSize: '16px',
     lineHeight: '32px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'Paragraph-U': {
-    fontWeight: 'light',
+    fontWeight: 300,
     fontSize: '16px',
     lineHeight: '18px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'Label-U-M': {
-    fontWeight: 'medium',
+    fontWeight: 500,
     fontSize: '14px',
     lineHeight: '16px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   'Label-U-L': {
-    fontWeight: 'light',
+    fontWeight: 300,
     fontSize: '14px',
     lineHeight: '16px',
-    fontFamily: 'Ubuntu, sans-serif'
+    fontFamily: 'var(--font-ubuntu), Ubuntu, sans-serif'
   },
   body: {
     fontSize: '1rem',
-    fontWeight: 'normal'
+    fontWeight: 400
   }
 };
 
 export const MonoFontStyles = {
   'Number-M': {
-    fontWeight: 'medium',
-    fontSize: '48px',
-    lineHeight: '62px',
+    fontWeight: 500,
+    fontSize: 'clamp(32px, 4.5vw, 48px)',
+    lineHeight: 1.3,
     fontFamily: '"IBM Plex Mono", monospace'
   },
   'H2-M': {
-    fontWeight: 'medium',
-    fontSize: '32px',
-    lineHeight: '42px',
+    fontWeight: 500,
+    fontSize: 'clamp(24px, 3.5vw, 32px)',
+    lineHeight: 1.3,
     fontFamily: '"IBM Plex Mono", monospace'
   },
   'Logo-M': {
-    fontWeight: 'medium',
-    fontSize: '32px',
-    lineHeight: '42px',
+    fontWeight: 500,
+    fontSize: 'clamp(24px, 3vw, 32px)',
+    lineHeight: 1.3,
     fontFamily: '"IBM Plex Mono", monospace'
   },
   'Menu-M': {
-    fontWeight: 'regular',
-    fontSize: '24px',
-    lineHeight: '32px',
+    fontWeight: 400,
+    fontSize: 'clamp(19px, 2.5vw, 24px)',
+    lineHeight: 1.35,
     fontFamily: '"IBM Plex Mono", monospace'
   },
   'Media-M': {
-    fontWeight: 'regular',
+    fontWeight: 400,
     fontSize: '16px',
     lineHeight: '20px',
     fontFamily: '"IBM Plex Mono", monospace'
   },
   'Paragraph-M': {
-    fontWeight: 'regular',
+    fontWeight: 400,
     fontSize: '16px',
-    lineHeight: '20px',
+    lineHeight: 1.6,
     fontFamily: '"IBM Plex Mono", monospace'
   },
   'Code-M': {
-    fontWeight: 'regular',
+    fontWeight: 400,
     fontSize: '14px',
-    lineHeight: '18px',
+    lineHeight: 1.55,
     fontFamily: '"IBM Plex Mono", monospace'
   }
 };

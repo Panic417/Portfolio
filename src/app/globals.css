@@ -3,32 +3,6 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb)))
-    rgb(var(--background-start-rgb));
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-:root {
   --background-primary: #292f36;
   --background-secondary: #1a1e23;
   --brand-primary: #12f7d6;
@@ -40,19 +14,56 @@ body {
   --yellow: #e7a020;
   --blue: #28a9e0;
   --red: #e52626;
+  --topbar-height: 88px;
+  color-scheme: dark;
 }
 
 .default-white-text {
-  color: var(
-    --white
-  ) !important;
+  color: var(--white) !important;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
 body {
-  overflow-x: hidden;
-  height: 100%;
+  overflow-x: clip;
   width: 100%;
+}
+
+body {
+  color: var(--white);
+  background-color: var(--background-primary);
+  font-family: var(--font-ubuntu), Ubuntu, sans-serif;
+}
+
+/* Anchored sections clear the sticky header. */
+[id] {
+  scroll-margin-top: var(--topbar-height);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--brand-primary);
+  color: var(--background-secondary);
+  font-family: 'IBM Plex Mono', monospace;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
 }
 
 ::-webkit-scrollbar-track {
@@ -68,4 +79,24 @@ body {
 ::-webkit-scrollbar-thumb {
   border-radius: 16px;
   background-color: var(--background-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --topbar-height: 108px;
+  }
 }

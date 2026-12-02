@@ -1,21 +1,8 @@
 import { PipelineStep } from './types';
 
-export const rangeHeading = 'From PostgreSQL to a VR headset';
-export const rangeIntro =
-  'The same set of hands across the whole path. I’ve shipped at every stage of this line';
-
-export const rangeFlow: PipelineStep[] = [
-  { label: 'PostgreSQL', detail: 'Schema + tuned queries behind real-time metrics' },
-  { label: 'GraphQL API', detail: 'Postgraphile / Node.js, OAuth + webhook integrations' },
-  { label: 'React web', detail: 'TypeScript front ends to designer specs' },
-  { label: 'Unity / C#', detail: 'Immersive apps and VR training simulations' },
-  { label: 'BLE / HTTP', detail: 'Talking to cameras and IoT hardware directly' },
-  { label: 'Quest headset', detail: '360° media rendered correctly on-device' }
-];
-
 export const pauerviewHeading = 'How PauerView streams 360° to a headset';
 export const pauerviewIntro =
-  'A camera has no PC in the loop, so the headset has to discover it, pull the media, and render ' +
+  'There is no PC in the loop, so the headset has to discover the camera, pull the media, and render ' +
   'it correctly';
 
 export const pauerviewFlow: PipelineStep[] = [

@@ -13,10 +13,10 @@ export default function PipelineFlow({ heading, intro, steps, numbered = false }
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
+        <Text as="h4" variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
           {heading}
         </Text>
-        <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
+        <Text as="p" variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
           {intro}
         </Text>
       </div>

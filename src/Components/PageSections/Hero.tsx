@@ -1,20 +1,18 @@
-'use client';
-
 import ProfileCard from '@/Components/UI/Cards/ProfileCard';
-import useIsMobile from '@/hooks/useIsMobile';
 import styles from '@/Styles/Hero.module.css';
 import Text from '../UI/Text';
 import Experience from './Experience';
 import PersonalInformation from './PersonalInformation';
 
 export default function Hero() {
-  const isMobile = useIsMobile();
-
   return (
-    <div className={styles.heroContainer}>
+    <div id="top" className={styles.heroContainer}>
       <div className={styles.innerContainer}>
-        <Text variant={isMobile ? 'H1-U' : 'BG Text-U'} style={{ color: 'var(--brand-secondary)' }}>
-          Full stack Developer
+        <Text
+          variant="BG Text-U"
+          className={styles.backgroundTitle}
+          style={{ color: 'var(--brand-secondary)' }}>
+          Full Stack Engineer
         </Text>
         <div className={styles.contentContainer}>
           <ProfileCard />

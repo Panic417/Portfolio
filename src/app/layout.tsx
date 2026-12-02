@@ -1,17 +1,25 @@
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Ubuntu } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const ubuntu = Ubuntu({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-ubuntu',
+  display: 'swap'
+});
 
-const siteTitle = 'Jez Young — Full Stack Developer (React, TypeScript, GraphQL)';
+const siteTitle = 'Jez Young — Senior Full Stack Engineer (React, TypeScript, Node.js, GraphQL)';
 const siteDescription =
-  'Full-stack developer (React, TypeScript, GraphQL, Node.js) who also ships VR — production SaaS ' +
-  'and a Unity/C# app live on the Meta Quest Store.';
+  'Senior full stack engineer with four years’ experience, currently at TrainMyAthlete, a ' +
+  'multi-tenant sports-science platform. React, TypeScript, Node.js, GraphQL and PostgreSQL.';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://jezy.vercel.app'),
   title: siteTitle,
   description: siteDescription,
   icons: {
@@ -20,13 +28,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description: siteDescription,
-    type: 'website'
+    type: 'website',
+    url: '/'
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: siteTitle,
     description: siteDescription
   }
+};
+
+export const viewport: Viewport = {
+  themeColor: '#292f36'
 };
 
 export default function RootLayout({
@@ -35,8 +48,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en-GB" className={ubuntu.variable}>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         {children}
         <Analytics />
         <SpeedInsights />

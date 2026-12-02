@@ -2,8 +2,12 @@ import Text from '@/Components/UI/Text';
 import {
   aboutHighlights,
   aboutParagraphs,
+  education,
+  educationHeading,
   highlights,
   howIWorkHeading,
+  interests,
+  interestsHeading,
   nowHeading,
   nowItems,
   principles
@@ -13,70 +17,105 @@ import styles from '@/Styles/About.module.css';
 export default function About() {
   return (
     <div className={styles.aboutContainer}>
-      <div className={styles.aboutContent}>
-        <div className={styles.aboutText}>
-          {aboutParagraphs.map((paragraph) => (
-            <Text
-              key={paragraph.slice(0, 32)}
-              variant="Paragraph-M"
-              highlights={aboutHighlights}
-              highlightColour="var(--brand-primary)"
-              style={{ lineHeight: '1.6', color: 'var(--white)' }}>
-              {paragraph}
-            </Text>
-          ))}
-        </div>
-
-        <div className={styles.highlightsGrid}>
-          {highlights.map((highlight) => (
-            <div key={highlight.title} className={styles.highlightCard}>
-              <div className={styles.highlightIcon}>
-                <highlight.icon fill="var(--brand-primary)" width={32} height={32} />
-              </div>
-              <div className={styles.highlightContent}>
-                <Text variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
-                  {highlight.title}
-                </Text>
-                <Text variant="Code-M" style={{ color: 'var(--white)' }}>
-                  {highlight.description}
-                </Text>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className={styles.howIWork}>
-          <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
-            {howIWorkHeading}
+      <div className={styles.aboutText}>
+        {aboutParagraphs.map((paragraph) => (
+          <Text
+            as="p"
+            key={paragraph.slice(0, 32)}
+            variant="Paragraph-M"
+            highlights={aboutHighlights}
+            highlightColour="var(--brand-primary)"
+            style={{ lineHeight: '1.7', color: 'var(--white)' }}>
+            {paragraph}
           </Text>
-          <div className={styles.principlesGrid}>
-            {principles.map((principle) => (
-              <div key={principle.title} className={styles.principleCard}>
-                <Text variant="Menu-M" style={{ color: 'var(--brand-secondary)' }}>
-                  {principle.title}
-                </Text>
-                <Text variant="Code-M" style={{ color: 'var(--white)' }}>
-                  {principle.text}
-                </Text>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
+      </div>
 
-        <div className={styles.now}>
+      <ul className={styles.highlightsGrid}>
+        {highlights.map((highlight) => (
+          <li key={highlight.title} className={styles.highlightCard}>
+            <div className={styles.highlightIcon} aria-hidden="true">
+              <highlight.icon fill="var(--brand-primary)" width={24} height={24} />
+            </div>
+            <div className={styles.highlightContent}>
+              <Text as="h3" variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
+                {highlight.title}
+              </Text>
+              <Text as="p" variant="Code-M" style={{ color: 'var(--white)' }}>
+                {highlight.description}
+              </Text>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className={styles.howIWork}>
+        <Text as="h3" variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
+          {howIWorkHeading}
+        </Text>
+        <ul className={styles.principlesGrid}>
+          {principles.map((principle) => (
+            <li key={principle.title} className={styles.principleCard}>
+              <Text as="h4" variant="Menu-M" style={{ color: 'var(--brand-secondary)' }}>
+                {principle.title}
+              </Text>
+              <Text as="p" variant="Code-M" style={{ color: 'var(--white)' }}>
+                {principle.text}
+              </Text>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.infoGrid}>
+        <div className={styles.infoCard}>
           <div className={styles.nowHeader}>
-            <span className={styles.nowDot} />
-            <Text variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
+            <span className={styles.nowDot} aria-hidden="true" />
+            <Text as="h3" variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
               {nowHeading}
             </Text>
           </div>
-          <div className={styles.nowList}>
+          <ul className={styles.bulletList}>
             {nowItems.map((item) => (
-              <Text key={item.slice(0, 24)} variant="Code-M" style={{ color: 'var(--white)' }}>
-                • {item}
-              </Text>
+              <li key={item.slice(0, 24)}>
+                <Text variant="Code-M" style={{ color: 'var(--white)' }}>
+                  {item}
+                </Text>
+              </li>
             ))}
+          </ul>
+        </div>
+
+        <div className={styles.infoCard}>
+          <Text as="h3" variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
+            {educationHeading}
+          </Text>
+          <div className={styles.education}>
+            <Text as="p" variant="Paragraph-M" style={{ color: 'var(--white)' }}>
+              {education.degree}
+            </Text>
+            <Text as="p" variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
+              {education.institution} · {education.period}
+            </Text>
+            <Text as="p" variant="Code-M" style={{ color: 'var(--white)', opacity: 0.85 }}>
+              Relevant modules: {education.modules}
+            </Text>
           </div>
+        </div>
+
+        <div className={styles.infoCard}>
+          <Text as="h3" variant="Menu-M" style={{ color: 'var(--brand-primary)' }}>
+            {interestsHeading}
+          </Text>
+          <ul className={styles.bulletList}>
+            {interests.map((item) => (
+              <li key={item}>
+                <Text variant="Code-M" style={{ color: 'var(--white)' }}>
+                  {item}
+                </Text>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>

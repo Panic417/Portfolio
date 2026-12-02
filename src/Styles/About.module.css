@@ -3,35 +3,44 @@
   flex-direction: column;
   gap: 48px;
   width: 100%;
-  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 32px;
-}
-
-.aboutContent {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
 }
 
 .aboutText {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   background-color: var(--background-secondary);
-  padding: 32px;
+  padding: 32px 40px;
   border-radius: 16px;
   border: 1px solid var(--grey);
 }
 
+.aboutText p,
+.highlightContent p,
+.principleCard p,
+.education p {
+  margin: 0;
+}
+
+.highlightsGrid,
+.principlesGrid,
+.bulletList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .highlightsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
 .highlightCard {
   display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 16px;
   padding: 24px;
   background-color: var(--background-secondary);
@@ -51,11 +60,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
+  flex-shrink: 0;
+  width: 48px;
   height: 48px;
   background-color: var(--grey);
   border-radius: 12px;
-  padding: 12px;
 }
 
 .highlightContent {
@@ -73,7 +82,7 @@
 
 .principlesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -86,24 +95,28 @@
   border-radius: 12px;
   border: 1px solid var(--grey);
   border-left: 3px solid var(--brand-primary);
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease;
 }
 
-.principleCard:hover {
-  transform: translateY(-4px);
-  border-color: var(--brand-primary);
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.now {
+.infoCard {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 24px 32px;
+  padding: 24px 28px;
   background-color: var(--background-secondary);
   border-radius: 16px;
   border: 1px solid var(--grey);
+}
+
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .nowHeader {
@@ -113,6 +126,7 @@
 }
 
 .nowDot {
+  flex-shrink: 0;
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -133,58 +147,57 @@
   }
 }
 
-.nowList {
+.bulletList {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+.bulletList li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.bulletList li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand-primary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 @media (max-width: 1024px) {
-  .aboutContainer {
-    gap: 32px;
-    padding: 0 16px;
-  }
-
-  .principlesGrid {
+  .infoGrid {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .aboutText {
-    padding: 24px;
-  }
-
-  .highlightsGrid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .highlightCard {
-    padding: 20px;
   }
 }
 
 @media (max-width: 768px) {
-  .aboutHeader {
-    gap: 12px;
-  }
-
-  .aboutContent {
+  .aboutContainer {
     gap: 32px;
   }
 
   .aboutText {
     padding: 20px;
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .highlightsGrid,
+  .principlesGrid,
+  .infoGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .highlightCard,
+  .principleCard,
+  .infoCard {
+    padding: 20px;
   }
 
   .highlightCard {
     flex-direction: column;
-    text-align: center;
-    padding: 16px;
-  }
-
-  .highlightIcon {
-    align-self: center;
   }
 }

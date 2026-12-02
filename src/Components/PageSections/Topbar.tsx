@@ -1,5 +1,3 @@
-'use client';
-
 import Text from '@/Components/UI/Text';
 import { NavSection, profile } from '@/content';
 import GitHubIcon from '@/Design/Icons/GitHub';
@@ -10,33 +8,37 @@ interface Props {
 }
 
 export default function Topbar({ sections }: Props) {
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <div className={styles.container}>
-      <div className={styles.logoContainer}>
-        <Text variant="Logo-M" style={{ color: 'var(--brand-primary)' }}>
-          {'</C>'}
-        </Text>
-        <Text variant="Logo-M">Jez Young</Text>
-      </div>
-      <div className={styles.navLinks}>
-        {sections.map((section) => (
-          <button key={section.contentTitle} onClick={() => scrollToSection(section.contentTitle)}>
-            <Text variant={'Menu-M'}>{section.contentTitle}</Text>
-          </button>
-        ))}
-        <a
-          href={profile.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-          className={styles.iconLink}>
-          <GitHubIcon width={24} height={24} fill="var(--white)" />
+    <header className={styles.header}>
+      <div className={styles.container}>
+        <a href="#top" className={styles.logoContainer} aria-label={`${profile.name}, back to top`}>
+          <Text variant="Logo-M" style={{ color: 'var(--brand-primary)' }}>
+            {'</C>'}
+          </Text>
+          <Text variant="Logo-M">{profile.name}</Text>
         </a>
+        <nav aria-label="Main">
+          <ul className={styles.navLinks}>
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`} className={styles.navLink}>
+                  <Text variant="Media-M">{section.contentTitle}</Text>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile (opens in a new tab)"
+                className={styles.iconLink}>
+                <GitHubIcon width={22} height={22} fill="var(--white)" />
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 }

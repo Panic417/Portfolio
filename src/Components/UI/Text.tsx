@@ -1,5 +1,5 @@
 import { FontStyles, FontStyleVariant } from '@/Design/FontStyles';
-import { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ElementType, ReactNode } from 'react';
 
 interface Props {
   variant: FontStyleVariant;
@@ -8,10 +8,21 @@ interface Props {
   className?: string;
   highlights?: string[];
   highlightColour?: string;
+  as?: ElementType;
+  'aria-hidden'?: boolean;
 }
 
 export default function Text(props: Props) {
-  const { variant, children, style, className, highlights = [], highlightColour } = props;
+  const {
+    variant,
+    children,
+    style,
+    className,
+    highlights = [],
+    highlightColour,
+    as: Component = 'span',
+    'aria-hidden': ariaHidden
+  } = props;
 
   const fontStyle: CSSProperties = {
     ...FontStyles[variant]
@@ -22,48 +33,50 @@ export default function Text(props: Props) {
   };
 
   const processChildren = (text: ReactNode): ReactNode => {
-    if (typeof text !== 'string') {
+    if (typeof text !== 'string' || highlights.length === 0) {
       return text;
     }
 
     let remainingText = text;
-    const elements = [];
+    const elements: ReactNode[] = [];
 
     while (remainingText) {
-      let foundHighlight = false;
+      let matchIndex = -1;
+      let match = '';
 
       for (const highlight of highlights) {
         const index = remainingText.indexOf(highlight);
-
-        if (index !== -1) {
-          if (index > 0) {
-            elements.push(remainingText.slice(0, index));
-          }
-          elements.push(
-            <span key={`${highlight}-${elements.length}`} style={highlightStyle}>
-              {remainingText.slice(index, index + highlight.length)}
-            </span>
-          );
-          remainingText = remainingText.slice(index + highlight.length);
-          foundHighlight = true;
-          break;
+        if (index !== -1 && (matchIndex === -1 || index < matchIndex)) {
+          matchIndex = index;
+          match = highlight;
         }
       }
 
-      if (!foundHighlight) {
+      if (matchIndex === -1) {
         elements.push(remainingText);
         break;
       }
+
+      if (matchIndex > 0) {
+        elements.push(remainingText.slice(0, matchIndex));
+      }
+      elements.push(
+        <span key={`${match}-${elements.length}`} style={highlightStyle}>
+          {match}
+        </span>
+      );
+      remainingText = remainingText.slice(matchIndex + match.length);
     }
 
-    return elements.map((element, index) => <span key={index}>{element}</span>);
+    return elements;
   };
 
   return (
-    <span
+    <Component
+      aria-hidden={ariaHidden}
       className={className || style ? className : 'default-white-text'}
       style={{ ...fontStyle, ...style }}>
       {processChildren(children)}
-    </span>
+    </Component>
   );
 }

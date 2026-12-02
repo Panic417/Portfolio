@@ -1,34 +1,67 @@
 .heroContainer {
-  padding: 64px 128px 128px 128px;
+  padding: 48px 64px 112px;
   background-color: var(--background-primary);
 }
 
 .innerContainer {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 56px;
   align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.backgroundTitle {
+  text-align: center;
 }
 
 .contentContainer {
-  display: flex;
-  gap: 128px;
-  padding: 0px 128px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-areas:
+    'card intro'
+    'stats stats';
+  column-gap: 72px;
+  row-gap: 64px;
   width: 100%;
   align-items: center;
 }
 
-@media (max-width: 1024px) {
+.contentContainer > :nth-child(1) {
+  grid-area: card;
+  justify-self: center;
+}
+
+.contentContainer > :nth-child(2) {
+  grid-area: intro;
+}
+
+.contentContainer > :nth-child(3) {
+  grid-area: stats;
+}
+
+@media (max-width: 900px) {
+  .contentContainer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'intro'
+      'card'
+      'stats';
+    row-gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
   .heroContainer {
-    padding: 32px 16px 64px 16px;
+    padding: 32px 16px 64px;
+  }
+
+  .innerContainer {
+    gap: 32px;
   }
 
   .contentContainer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    padding: 0px 16px;
-    width: 100%;
+    row-gap: 40px;
   }
 }

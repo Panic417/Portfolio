@@ -2,104 +2,62 @@ import About from '@/Components/PageSections/About';
 import Footer from '@/Components/PageSections/Footer';
 import Hero from '@/Components/PageSections/Hero';
 import Module from '@/Components/PageSections/Module';
+import Projects from '@/Components/PageSections/Projects';
 import SkillsExplorer from '@/Components/PageSections/SkillsExplorer';
 import Topbar from '@/Components/PageSections/Topbar';
 import WorkExperience from '@/Components/PageSections/WorkExperience';
-import Card from '@/Components/UI/Cards/Card';
-import WorkCard from '@/Components/UI/Cards/WorkCard';
 import ContactForm from '@/Components/UI/ContactForm';
-import PipelineFlow from '@/Components/UI/PipelineFlow';
-import {
-  navSections,
-  pauerviewFlow,
-  pauerviewHeading,
-  pauerviewIntro,
-  projects,
-  rangeFlow,
-  rangeHeading,
-  rangeIntro,
-  services,
-  technologies
-} from '@/content';
+import { navSections } from '@/content';
 import styles from '@/Styles/Home.module.css';
 
-const [aboutNav, experienceNav, skillsNav, workNav, contactNav] = navSections;
+const [aboutNav, experienceNav, projectsNav, skillsNav, contactNav] = navSections;
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <div className={styles.container}>
-        <Topbar sections={navSections} />
-      </div>
+    <>
+      <Topbar sections={navSections} />
 
-      <Hero />
+      <main id="main-content" className={styles.main}>
+        <Hero />
 
-      <Module
-        id="About"
-        scroll
-        content={aboutNav}
-        backgroundColour="var(--background-primary)"
-        backgroundImageUrl="Images/AboutMeBackground.png">
-        <About />
-      </Module>
+        <Module
+          scroll
+          content={aboutNav}
+          backgroundColour="var(--background-primary)"
+          backgroundImageUrl="Images/AboutMeBackground.webp">
+          <About />
+        </Module>
 
-      <Module
-        id="Experience"
-        scroll
-        content={experienceNav}
-        backgroundColour="var(--background-secondary)"
-        backgroundImageUrl="Images/SkillsBackground.png">
-        <WorkExperience />
-      </Module>
+        <Module
+          scroll
+          content={experienceNav}
+          backgroundColour="var(--background-secondary)"
+          backgroundImageUrl="Images/SkillsBackground.webp">
+          <WorkExperience />
+        </Module>
 
-      <Module
-        id="Skills"
-        scroll
-        content={skillsNav}
-        backgroundColour="var(--background-primary)"
-        backgroundImageUrl="Images/Works.png">
-        <div className={styles.skillsModuleContent}>
-          <PipelineFlow heading={rangeHeading} intro={rangeIntro} steps={rangeFlow} />
-          <div className={styles.cardContainer}>
-            {services.map((service) => (
-              <Card
-                key={service.title}
-                icon={<service.icon height={32} width={32} />}
-                title={service.title}
-                text={service.text}
-              />
-            ))}
-          </div>
+        <Module
+          scroll
+          content={projectsNav}
+          backgroundColour="var(--background-primary)"
+          backgroundImageUrl="Images/laptop.webp">
+          <Projects />
+        </Module>
+
+        <Module
+          scroll
+          content={skillsNav}
+          backgroundColour="var(--background-secondary)"
+          backgroundImageUrl="Images/Works.webp">
           <SkillsExplorer />
-        </div>
-      </Module>
+        </Module>
 
-      <Module
-        id="Work"
-        scroll
-        content={workNav}
-        backgroundColour="var(--background-secondary)"
-        backgroundImageUrl="Images/laptop.png">
-        <div className={styles.workModuleContent}>
-          <div className={styles.workCardContainer}>
-            {projects.map((project) => (
-              <WorkCard key={project.title} {...project} />
-            ))}
-          </div>
-          <PipelineFlow
-            heading={pauerviewHeading}
-            intro={pauerviewIntro}
-            steps={pauerviewFlow}
-            numbered
-          />
-        </div>
-      </Module>
-
-      <Module id="Contact" content={contactNav} backgroundColour="var(--background-primary)">
-        <ContactForm />
-      </Module>
+        <Module content={contactNav} backgroundColour="var(--background-primary)">
+          <ContactForm />
+        </Module>
+      </main>
 
       <Footer />
-    </main>
+    </>
   );
 }

@@ -1,6 +1,5 @@
-import Colours from '@/Design/Colours';
-import { ReactNode } from 'react';
 import styles from '@/Styles/Tag.module.css';
+import { ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
@@ -9,12 +8,12 @@ interface Props {
 
 export default function Tag(props: Props) {
   return (
-    <div
+    <span
       className={styles.tag}
       style={{
         backgroundColor: props.colour ?? 'var(--brand-primary)'
       }}>
       {props.children}
-    </div>
+    </span>
   );
 }

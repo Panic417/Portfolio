@@ -1,11 +1,13 @@
 'use client';
 
 import Text from '@/Components/UI/Text';
-import { projects, roles, skillGroups } from '@/content';
+import { featuredWork, projects, roles, skillGroups } from '@/content';
 import styles from '@/Styles/SkillsExplorer.module.css';
 import { useMemo, useState } from 'react';
 
 const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9+#]/g, '');
+
+const allProjects = [...projects, featuredWork];
 
 interface Usage {
   roles: string[];
@@ -22,7 +24,7 @@ export default function SkillsExplorer() {
       roles: roles
         .filter((role) => role.technologies.some((tech) => normalise(tech) === target))
         .map((role) => role.company),
-      projects: projects
+      projects: allProjects
         .filter((project) => (project.tags ?? []).some((tag) => normalise(tag) === target))
         .map((project) => project.title)
     };
@@ -32,18 +34,18 @@ export default function SkillsExplorer() {
 
   return (
     <div className={styles.explorer}>
-      <Text variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
+      <Text as="h3" variant="H2-M" style={{ color: 'var(--brand-primary)' }}>
         Explore the toolkit
       </Text>
-      <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
-        Tap a skill to see where I&apos;ve actually shipped with it.
+      <Text as="p" variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
+        Select a skill to see which roles and projects on this page used it.
       </Text>
 
       <div className={styles.groups}>
         {skillGroups.map((group) => (
           <div key={group.label} className={styles.group}>
-            <Text variant="Code-M" style={{ color: 'var(--brand-primary)' }}>
-              {group.label}
+            <Text as="h4" variant="Code-M" style={{ color: 'var(--brand-primary)' }}>
+              {group.label.toUpperCase()}
             </Text>
             <div className={styles.chips}>
               {group.skills.map((skill) => {
@@ -76,13 +78,13 @@ export default function SkillsExplorer() {
         )}
         {selected && hasMatches && (
           <Text variant="Code-M" style={{ color: 'var(--white)' }}>
-            {`${selected} → shipped in: `}
+            {`${selected} → used in: `}
             {[...new Set([...usage!.roles, ...usage!.projects])].join(', ')}
           </Text>
         )}
         {selected && !hasMatches && (
           <Text variant="Code-M" style={{ color: 'var(--brand-secondary)' }}>
-            {`${selected} → used across personal projects and coursework rather than the roles listed here.`}
+            {`${selected} → part of my core skills; not tagged against a specific role or project on this page.`}
           </Text>
         )}
       </div>

@@ -1,42 +1,70 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(41, 47, 54, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--grey);
+}
+
 .container {
-  padding: 64px 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
 }
 
 .logoContainer {
   display: flex;
   gap: 8px;
-}
-
-.buttonContainer {
-  display: flex;
-  gap: 64px;
-}
-
-.buttons {
-  display: flex;
-  gap: 32px;
-}
-
-.button {
-  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .navLinks {
   display: flex;
-  gap: 32px;
+  gap: 28px;
   align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease-in-out;
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .iconLink {
   display: flex;
   align-items: center;
+  opacity: 0.85;
   transition:
     transform 0.2s ease-in-out,
     opacity 0.2s ease-in-out;
-  opacity: 0.85;
 }
 
 .iconLink:hover {
@@ -46,23 +74,29 @@
 
 @media (max-width: 1024px) {
   .container {
-    padding: 32px 0;
+    padding: 12px 24px;
+  }
+
+  .navLinks {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 16px;
   }
 
   .logoContainer {
     justify-content: center;
   }
 
-  .buttonContainer {
-    justify-content: center;
-  }
-
   .navLinks {
-    flex-direction: column;
-    gap: 16px;
-    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 18px;
   }
 }

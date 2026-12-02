@@ -4,7 +4,7 @@
   gap: 16px;
   width: 100%;
   padding: 32px;
-  background-color: var(--background-secondary);
+  background-color: var(--background-primary);
   border: 1px solid var(--grey);
   border-radius: 16px;
 }
@@ -32,7 +32,7 @@
   padding: 6px 14px;
   border-radius: 20px;
   border: 1px solid var(--grey);
-  background-color: var(--background-primary);
+  background-color: var(--background-secondary);
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -53,7 +53,7 @@
   min-height: 56px;
   display: flex;
   align-items: center;
-  background-color: var(--background-primary);
+  background-color: var(--background-secondary);
   border: 1px dashed var(--grey);
   border-radius: 12px;
   line-height: 1.5;
@@ -61,7 +61,7 @@
 
 @media (max-width: 1024px) {
   .explorer {
-    padding: 24px;
+    padding: 20px;
   }
 
   .groups {
