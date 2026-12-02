@@ -5,7 +5,7 @@ A modern, responsive portfolio website built with Next.js, TypeScript, and custo
 ## 🌟 Features
 
 - **Responsive Design**: Fully responsive layout that works across all devices
-- **Modern Tech Stack**: Built with Next.js 14+, TypeScript, and CSS Modules
+- **Modern Tech Stack**: Built with Next.js 14, TypeScript, and CSS Modules
 - **Interactive UI**: Smooth scroll animations and hover effects
 - **Contact Form**: Working contact form with email integration via Nodemailer
 - **Performance Optimized**: Server-side rendering and optimized images
@@ -20,10 +20,10 @@ Visit the live site: [jezy.vercel.app](https://jezy.vercel.app)
 
 ### Frontend
 
-- **Next.js 14+** - React framework with App Router
+- **Next.js 14** - React framework with App Router
 - **TypeScript** - Type-safe JavaScript
 - **CSS Modules** - Scoped styling
-- **Custom Fonts** - IBM Plex Mono and Ubuntu fonts
+- **Custom Fonts** - IBM Plex Mono (via `@fontsource`) and Ubuntu (via `next/font`)
 
 ### Backend
 
@@ -38,6 +38,8 @@ Visit the live site: [jezy.vercel.app](https://jezy.vercel.app)
 - **Vercel** - Deployment platform
 
 ## 📦 Installation
+
+**Requirements:** Node.js 24.x (pinned in `package.json` `engines` and `.nvmrc`; run `nvm use` to switch).
 
 1. **Clone the repository**
 
@@ -57,9 +59,11 @@ Visit the live site: [jezy.vercel.app](https://jezy.vercel.app)
    Create a `.env.local` file in the root directory:
 
    ```env
-   NEXT_PUBLIC_EMAIL_USERNAME=your-gmail@gmail.com
-   NEXT_PUBLIC_EMAIL_PASSWORD=your-app-password
+   EMAIL_USERNAME=your-gmail@gmail.com
+   EMAIL_PASSWORD=your-app-password
    ```
+
+   These are read only by the server-side `/api/email` route. Don't give them a `NEXT_PUBLIC_` prefix: Next.js inlines `NEXT_PUBLIC_` variables into browser JavaScript wherever they are referenced.
 
    **Note**: Use Gmail App Passwords for secure authentication. [Learn how to create an App Password](https://support.google.com/accounts/answer/185833)
 
@@ -161,7 +165,7 @@ The contact form uses Gmail SMTP. To set up email functionality:
 
 - **Colours**: Modify `Design/Colours.ts` and CSS variables in `globals.css`
 - **Fonts**: Update `Design/FontStyles.ts` and font imports
-- **Content**: Edit the data arrays in `page.tsx` for projects, skills, and experience
+- **Content**: All copy lives in `src/content/` (`profile.ts`, `about.ts`, `experience.ts`, `projects.ts`, `skills.ts`, `navigation.ts`). Edit those files rather than the components.
 
 ## 🚀 Deployment
 
@@ -171,6 +175,8 @@ The contact form uses Gmail SMTP. To set up email functionality:
 2. Connect your repository to Vercel
 3. Add environment variables in Vercel dashboard
 4. Deploy automatically on every push
+
+The Node.js runtime is set by `"engines": { "node": "24.x" }` in `package.json`, which overrides the Node.js version selected in the Vercel project settings.
 
 ### Other Platforms
 
