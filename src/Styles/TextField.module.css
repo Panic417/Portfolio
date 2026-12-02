@@ -17,24 +17,35 @@
 }
 
 .input {
-  background-color: var(--background-primary);
-  transition: background-color 0.2s ease;
-  outline: none;
-  border: 1px solid transparent;
-  padding: 8px;
+  width: 100%;
+  background-color: var(--background-secondary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--grey);
+  border-radius: 6px;
+  padding: 12px;
   margin: 0;
   box-sizing: border-box;
+  line-height: 1.5 !important;
+  resize: vertical;
 }
 
-.focused {
-  background-color: var(--background-secondary);
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--red);
 }
 
 .errorText {
-  color: var(--red);
+  color: #ff8a8a;
 }
 
 .divider {
-  height: 1px;
-  background: var(--brand-primary);
+  display: none;
 }

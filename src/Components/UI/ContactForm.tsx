@@ -1,11 +1,10 @@
 'use client';
 
-import { profile } from '@/content';
+import { mailtoHref, profile } from '@/content';
 import SendIcon from '@/Design/Icons/Send';
 import styles from '@/Styles/ContactForm.module.css';
 import DOMPurify from 'dompurify';
-import { useState } from 'react';
-import Button from './Button';
+import { FormEvent, useState } from 'react';
 import Text from './Text';
 import TextField from './TextField';
 
@@ -25,8 +24,9 @@ export default function ContactForm() {
     return regexp.test(String(email).toLowerCase());
   }
 
-  async function sendMessage() {
-    if (!validate()) return;
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending' || !validate()) return;
 
     setStatus('sending');
     try {
@@ -63,14 +63,14 @@ export default function ContactForm() {
     if (!name) newErrors.name = 'Name is required';
     if (!message) newErrors.message = 'Message is required';
     if (!email) newErrors.email = 'Email is required';
-    if (!validateEmail(email)) newErrors.email = 'Invalid email address';
+    else if (!validateEmail(email)) newErrors.email = 'Invalid email address';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   }
 
   return (
-    <div className={styles.contactForm}>
+    <form className={styles.contactForm} onSubmit={sendMessage} noValidate>
       <div className={styles.senderInfo}>
         <TextField
           value={name}
@@ -78,6 +78,7 @@ export default function ContactForm() {
           error={errors.name}
           label="Name"
           required
+          autoComplete="name"
           placeholder="Enter your name"
         />
         <TextField
@@ -85,7 +86,9 @@ export default function ContactForm() {
           setValue={setEmail}
           error={errors.email}
           label="Email"
+          type="email"
           required
+          autoComplete="email"
           placeholder="Enter your email"
         />
       </div>
@@ -95,19 +98,17 @@ export default function ContactForm() {
         error={errors.message}
         label="Message"
         required
+        multiline
         placeholder="Enter your message"
       />
-      <Button
-        className={styles.button}
-        onClick={status === 'sending' ? () => {} : sendMessage}
-        style={status === 'sending' ? { opacity: 0.6, cursor: 'wait' } : undefined}>
+      <button type="submit" className={styles.button} disabled={status === 'sending'}>
         <Text variant="Button-U" style={{ color: 'var(--background-secondary)' }}>
           {status === 'sending' ? 'Sending…' : 'Send Message'}
         </Text>
-        <div className={styles.buttonIcon}>
+        <span className={styles.buttonIcon} aria-hidden="true">
           <SendIcon fill="var(--white)" width={16} height={16} />
-        </div>
-      </Button>
+        </span>
+      </button>
 
       {status === 'success' && (
         <div className={styles.statusSuccess} role="status" aria-live="polite">
@@ -124,6 +125,10 @@ export default function ContactForm() {
           </Text>
         </div>
       )}
-    </div>
+
+      <Text as="p" variant="Code-M" className={styles.directEmail} style={{ color: 'var(--white)' }}>
+        Prefer email? Write to me at <a href={mailtoHref}>{profile.email}</a>.
+      </Text>
+    </form>
   );
 }
