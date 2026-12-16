@@ -2,44 +2,36 @@ import { SkillGroup } from './types';
 
 export const skillGroups: SkillGroup[] = [
   {
-    label: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'SQL', 'Python', 'C#']
+    label: 'Core',
+    skills: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'GraphQL', 'C# (Unity)']
   },
   {
-    label: 'Frontend',
-    skills: ['React', 'Next.js', 'Apollo Client', 'Tailwind', 'Zustand', 'AG Grid', 'react-pdf']
-  },
-  {
-    label: 'Backend & Data',
+    label: 'Also Worked With',
     skills: [
-      'Node.js',
-      'GraphQL',
-      'PostGraphile',
+      'SQL',
       'PostgreSQL',
-      'Row-level security',
-      'Query tuning',
+      'PostGraphile',
+      'Next.js',
+      'Apollo Client',
+      'Tailwind',
+      'Zustand',
+      'AG Grid',
+      'NestJS',
       'REST',
       'Webhooks',
-      'OAuth'
-    ]
-  },
-  {
-    label: 'Testing & Tooling',
-    skills: [
-      'Vitest',
-      'Testing Library',
-      'Playwright',
-      'Test-first development',
-      'GitHub Actions',
+      'OAuth',
       'Docker',
-      'Vercel',
-      'DigitalOcean',
-      'Sentry',
-      'Claude Code'
+      'Vercel'
     ]
   },
   {
-    label: 'Earlier Work (SoftPauer)',
-    skills: ['Unity', 'VR', 'BLE', 'NestJS']
+    label: 'AI-Assisted Development',
+    skills: [
+      'Claude Code',
+      'Plan-first workflow',
+      'Test-first workflow',
+      'Second-AI review',
+      'Project rules and ticket workflows'
+    ]
   }
 ];

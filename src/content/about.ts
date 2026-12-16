@@ -6,21 +6,21 @@ import { Education, Highlight, Principle } from './types';
 
 export const aboutParagraphs: string[] = [
   "I'm a full stack engineer with four years' experience, the last two at TrainMyAthlete, a " +
-    "multi-tenant sports-science platform that stores athletes' health data. I usually own a " +
-    'feature from the design through to production.',
+    "multi-tenant sports-science platform that stores athletes' health data. I take features from " +
+    'idea or ticket through to release.',
 
-  "I'm one of three developers there, with no senior engineer above us, and was promoted to " +
-    'Senior Full Stack Engineer in December 2026. My work spans the move from a 2018 React 16 app ' +
-    'to Next.js 16, a self-serve dashboard framework, wearable and force-plate integrations, ' +
-    'row-level security for health data, and query performance.',
+  "I'm one of three developers there, making day-to-day implementation decisions ourselves, and was " +
+    'promoted to Senior Full Stack Engineer in December 2026. My work includes a reusable dashboard ' +
+    'framework, wearable and force-plate integrations, data protection, and a Next.js 16 ' +
+    'replacement for a 2018 React 16 app, which is still in development.',
 
-  'Most of my code is now written with Claude Code. I decide the architecture and the rules the ' +
-    'agents work to, write the tests first where I can, and review what they produce.',
+  'Most of my code is now written with Claude Code. I set the goals and the rules it works to, have ' +
+    'it plan before it codes and write tests before the code where possible, test the results myself, ' +
+    'and use a second AI to challenge plans and finished work.',
 
   'Before that, at SoftPauer, I was the sole engineer on PauerView, a Meta Quest app that streams ' +
-    '360° video from Insta360 and GoPro cameras with no PC. I also built multiplayer VR training ' +
-    'simulations in Unity, modernised legacy systems for 4K+ displays, and built full-stack screens ' +
-    'for EventR.'
+    '360° video from Insta360 and GoPro cameras with no PC. I also built a two-person multiplayer VR ' +
+    'simulation in Unity, and pages and their backend for EventR.'
 ];
 
 export const aboutHighlights: string[] = [
@@ -33,22 +33,22 @@ export const aboutHighlights: string[] = [
 
 export const highlights: Highlight[] = [
   {
-    icon: CodeIcon,
-    title: 'Next.js Migration',
+    icon: GridIcon,
+    title: 'Dashboards',
     description:
-      'Planned a section-by-section move from a 2018 React 16 app to Next.js 16 and wrote 35 of its 38 decision records.'
+      'Proposed and designed a reusable dashboard framework to replace the static, bespoke pages originally requested.'
   },
   {
     icon: UserIcon,
     title: 'Health-Data Protection',
     description:
-      "Row-level security on every remaining table, with medical, psychology and women's-health access enforced in SQL."
+      'Initiated an audit against ICO data protection guidance, then directed and tested the AI-built fixes.'
   },
   {
-    icon: GridIcon,
-    title: 'Testing & CI',
+    icon: CodeIcon,
+    title: 'Next.js Migration',
     description:
-      "The API's first CI pipeline (about 890 pgTAP assertions and 470 Node tests) plus about 1,900 web app tests."
+      'Set up the Next.js 16 replacement for a 2018 React 16 app and proposed moving it one section at a time. In development.'
   },
   {
     icon: GameIcon,
@@ -62,37 +62,37 @@ export const howIWorkHeading = 'How I Work';
 
 export const principles: Principle[] = [
   {
-    title: 'Own it from design to production',
+    title: 'Solve the real problem',
     text:
-      'I usually take a feature from the design through to production. At TrainMyAthlete I’m one ' +
-      'of three developers with no senior engineer above us, so the decisions and the follow-through are mine.'
+      'When static, bespoke dashboard pages were requested at TrainMyAthlete, I proposed and designed ' +
+      'a reusable framework instead. Clients now use those dashboards across several areas of the product.'
   },
   {
-    title: 'Direct the agents, review the output',
+    title: 'Direct the AI, test the results',
     text:
-      'Most of my code is written with Claude Code. I set the architecture and the rules the agents ' +
-      'work to, write the tests first where I can, and review what they produce.'
+      'I set the goals and the rules Claude Code works to, and have it plan before it codes. Tests come ' +
+      'before the code where possible, so they check the requirement rather than whatever the AI ' +
+      'wrote. I test the results myself, and a second AI challenges the plans and finished work.'
   },
   {
-    title: 'Build for failure, fix the root cause',
+    title: 'Follow the evidence',
     text:
-      'I built our WHOOP integration with a scheduled reconciliation job to backfill missed records. ' +
-      'When users later kept losing their connection, I found out why and fixed it with better-timed ' +
-      'refreshes, a circuit breaker, rate limiting and a token audit trail.'
+      'When users kept losing their WHOOP connection, I diagnosed it with AI using a token audit trail, ' +
+      'then directed the fixes: better-timed refreshes, rate limiting and a circuit breaker.'
   },
   {
-    title: 'Make change safe',
+    title: 'Rehearse risky changes',
     text:
-      'Playwright journeys check the old and new apps behave the same during the Next.js migration, ' +
-      'and a sanitised copy of production means nobody needs real health data locally.'
+      'Before archiving about 485,000 duplicate rows in production, I rehearsed every step on a server ' +
+      'clone and checked the results.'
   }
 ];
 
 export const nowHeading = 'Currently';
 
 export const nowItems: string[] = [
-  'Senior Full Stack Engineer at TrainMyAthlete, where the Next.js rewrite is written by Claude Code under my direction.',
-  'Encounter Lab: live, in early testing with one game master.',
+  'Senior Full Stack Engineer at TrainMyAthlete, working on a mix of product features and the Next.js migration.',
+  'Encounter Lab: my alternative to D&D’s challenge ratings, now live.',
   'Deadlock Coach: a local-first AI game coach, in development.'
 ];
 
@@ -110,7 +110,7 @@ export const educationHeading = 'Education';
 export const education: Education = {
   degree: 'BSc Computer Science, Upper Second Class Honours (2:1)',
   institution: 'Oxford Brookes University',
-  period: '2020 – 2022',
+  period: '2020 – 2022 (transferred from the University of Portsmouth)',
   modules:
     'Object-oriented programming, web application development, databases, security, artificial ' +
     'intelligence, cloud computing and IoT.'

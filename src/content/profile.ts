@@ -20,8 +20,8 @@ export const mailtoHref = `mailto:${profile.email}`;
 
 export const summary =
   "I'm a full stack engineer with four years' experience, the last two at TrainMyAthlete, a " +
-  "multi-tenant sports-science platform that stores athletes' health data. I usually own a " +
-  'feature from the design through to production.';
+  "multi-tenant sports-science platform that stores athletes' health data. I take features " +
+  'from idea or ticket through to release.';
 
 export const profileTags: readonly string[] = [
   'REACT',

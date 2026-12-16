@@ -15,7 +15,7 @@ export const navSections: NavSection[] = [
     id: 'Projects',
     contentTitle: 'Projects',
     contentText:
-      'Built on my own, mostly with Claude Code writing the code while I handle design, testing and review.'
+      'My own ideas, built with Claude Code. I decide what they should do and test how they behave.'
   },
   {
     id: 'Skills',

@@ -6,34 +6,33 @@ export const projects: Project[] = [
   {
     title: 'Encounter Lab',
     subtitle: 'D&D encounter simulator',
-    status: 'Live · early testing with one game master',
+    status: 'Live',
     text:
-      'Simulates thousands of D&D fights in the browser to find monsters that give a game master ' +
-      'the fight they asked for, narrowing around 10¹² combinations with a quick estimate first. ' +
-      'Imports D&D Beyond, Foundry VTT and PDF character sheets. About 225 tests, including ' +
-      'Playwright and WCAG 2.1 AA checks.',
+      "My alternative to D&D's challenge ratings. It samples possible encounters, ranks them with a " +
+      'quick estimate, then simulates the best in the browser to find fights that suit a specific ' +
+      'party. Imports character sheets from D&D Beyond, Foundry VTT and fillable PDFs.',
     hyperlink: 'https://encounterlab.vercel.app',
-    tags: ['TypeScript', 'Next.js', 'PostgreSQL', 'Neon', 'Drizzle', 'Web Workers', 'Playwright']
+    tags: ['TypeScript', 'Next.js', 'PostgreSQL', 'Neon', 'Drizzle', 'Web Workers']
   },
   {
     title: 'Deadlock Coach',
     subtitle: 'Local-first AI game coach',
     status: 'In development',
     text:
-      "Turns Valve's Deadlock replays into coaching reports, judging only what the player's minimap " +
-      'could have shown. Optional AI coaching sends nothing until the player approves it, and runs ' +
-      'Claude Code in a locked-down mode. 399 tests in CI.',
+      'A coaching tool I designed around my own play. It turns Deadlock replays into reports on things ' +
+      'I could see and change, such as positioning against what the minimap showed. AI reviews in the ' +
+      'web app are sent only after I approve them.',
     tags: ['Python', 'SQLite', 'JavaScript', 'Claude Code']
   },
   {
     title: 'Dungeon Delvers Wiki',
     subtitle: 'Campaign wiki from Obsidian notes',
-    status: 'Live · used by a tabletop group of 8–9',
+    status: 'Live · used by our group of eight',
     text:
-      "A static wiki built from a D&D campaign's Obsidian notes, with search, backlinks, a link graph " +
-      'and a map. The build fails if any personal data slips through. 112 tests.',
+      "A wiki built from my D&D campaign's Obsidian notes, with search, backlinks, a link graph and a " +
+      'map. The build fails if labelled player details, such as Discord names, are left in.',
     hyperlink: 'https://dungeon-delvers-wiki.vercel.app',
-    tags: ['Next.js', 'React', 'TypeScript', 'Vitest']
+    tags: ['Next.js', 'React', 'TypeScript']
   }
 ];
 
@@ -46,8 +45,7 @@ export const featuredWork: Project = {
   status: 'Sole engineer',
   text:
     'A Meta Quest app that streams 360° video from Insta360 and GoPro cameras over BLE and Wi-Fi ' +
-    "with no PC, which meant working out the BLE communication and the cameras' proprietary file " +
-    'formats.',
+    'with no PC.',
   hyperlink: 'https://www.meta.com/experiences/6815518695227263/',
   hyperlinkLabel: 'View on the Meta store',
   demoUrl: 'https://pauerview.softpauer.com/wp-content/uploads/2024/04/V1.0-Release.mp4',

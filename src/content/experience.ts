@@ -2,9 +2,9 @@ import { Role, Stat } from './types';
 
 export const stats: Stat[] = [
   { number: '4', lines: ['Years Professional', 'Experience'] },
-  { number: '~76%', lines: ['Of the New Next.js', 'Code at TrainMyAthlete'] },
-  { number: '~1M', lines: ['Duplicate Rows', 'Removed'] },
-  { number: '2,000+', lines: ['Saved Widgets', 'Kept Working'] }
+  { number: '40+', lines: ['Widgets in the', 'Dashboard Framework'] },
+  { number: '~485k', lines: ['Duplicate Rows', 'Archived'] },
+  { number: '2', lines: ['Personal Projects', 'Live'] }
 ];
 
 export const roles: Role[] = [
@@ -20,65 +20,61 @@ export const roles: Role[] = [
     ],
     description: [
       'Athlete-management platform for sports organisations, mostly in football, covering training ' +
-        'load, GPS, force plates, medical, wellness and wearable data. One of three developers, with ' +
-        'no senior engineer above us.',
-      'The Next.js rewrite is written entirely by Claude Code under my direction; my earlier work ' +
-        'became more AI-assisted through 2026.'
+        'load, GPS, force plates, medical, wellness and wearable data. One of three developers, ' +
+        'making day-to-day implementation decisions ourselves.',
+      'My work started hand-written and has become mostly AI-written through 2026.'
     ],
     achievements: [
       {
-        title: 'Next.js migration',
-        text:
-          'Set up the project and planned how to move a 2018 React 16 app to Next.js 16 one section ' +
-          'at a time (strangler pattern), writing 35 of its 38 decision records. A transform script ' +
-          'runs about 4,300 legacy files inside the new app so unmigrated pages keep working, and ' +
-          'Playwright journeys check the old and new apps behave the same. Largest contributor of the ' +
-          'three of us (about 76% of the new code), on a one-month deadline.'
-      },
-      {
         title: 'Dashboards',
         text:
-          'Designed a dashboard framework and about 30 analytics widgets with PDF and CSV export, so ' +
-          'clients build their own dashboards instead of us building one-offs. Rebuilt the GPS data ' +
-          'layer around one flexible data source, keeping 2,000+ saved widgets working.'
-      },
-      {
-        title: 'VALD force plates',
-        text:
-          'Rewrote the sync to be idempotent and per-tenant, removing about 1M duplicate rows. Rebuilt ' +
-          'the frontend so setup lists only show the tests an organisation actually records.'
-      },
-      {
-        title: 'WHOOP and other integrations',
-        text:
-          'Built the original WHOOP integration to replace manual data entry: an OAuth connection ' +
-          'flow, webhook-driven sync, a four-hourly reconciliation job to backfill missed records, and ' +
-          'a full historical import on first connect. Later found out why users kept losing their ' +
-          'connection and fixed it with better-timed refreshes, a circuit breaker, rate limiting and a ' +
-          'token audit trail. Moved it to the v2 API and webhooks, and built the MX3 and Myocene ' +
-          'integrations.'
+          'Proposed and designed a reusable dashboard framework to replace the static, bespoke pages ' +
+          'originally requested. Directed AI in building it and most of its 40+ widgets, with PDF ' +
+          'export. Clients now use these dashboards across several areas of the product. Later spotted ' +
+          'that widgets were getting hard to maintain, and directed an AI-built shared GPS data source ' +
+          "designed to keep clients' existing dashboards working."
       },
       {
         title: 'Data protection',
         text:
-          'Designed and built a rework of how health data is protected: row-level security on every ' +
-          "remaining table, with medical, psychology and women's-health access enforced in SQL, an " +
-          'access audit log, data erasure and export, verified webhooks and a content security ' +
-          'policy. Also fixed a batch of API security issues.'
+          'Initiated an audit of the platform against ICO data protection guidance, then directed the ' +
+          'AI-built fixes and tested them on a server clone before release.'
       },
       {
-        title: 'Testing and CI',
+        title: 'WHOOP',
         text:
-          "Added or revived tests in all three codebases: the API's first CI pipeline with about 890 " +
-          'pgTAP assertions and 470 Node tests, about 1,900 web app tests (mostly generated with ' +
-          'Claude Code and reviewed by me), and a sanitised copy of production so nobody needs real ' +
-          'health data locally.'
+          "Led an AI-built WHOOP integration from ticket to WHOOP's app approval, giving coaches " +
+          'per-athlete recovery and biometric data, with a history backfill on first connect. Diagnosed ' +
+          'recurring disconnections with AI, using a token audit trail, and directed the fixes: ' +
+          'better-timed refreshes, rate limiting and a circuit breaker.'
       },
       {
-        title: 'Query performance',
+        title: 'VALD force plates',
         text:
-          'Tuned queries under row-level security, e.g. an alert check from 785 ms to 45 ms and a ' +
-          '240k-row appointments query from 555 ms to 125 ms.'
+          'Replaced long, static test lists with ones showing only the tests each organisation records. ' +
+          'Specified a per-tenant, per-product sync, built with AI, and archived about 485,000 ' +
+          'duplicate rows in production after rehearsing every step on a server clone.'
+      },
+      {
+        title: 'Next.js migration (in development, not yet live)',
+        text:
+          'Set up the Next.js 16 replacement for a 2018 React 16 app and proposed moving it one section ' +
+          'at a time, so old and new pages can run side by side. Set the ground rules for a team using ' +
+          'AI coding assistants: tests first, shared components, and staying faithful to the existing ' +
+          'product.'
+      },
+      {
+        title: 'Testing and performance',
+        text:
+          'Introduced automated testing to the API and web app, built with AI, including the API\'s first ' +
+          'CI pipeline. Directed an AI investigation into slow areas of the platform, adding database ' +
+          'indexes that made them noticeably faster on live servers.'
+      },
+      {
+        title: 'Other integrations',
+        text:
+          "Delivered the MX3 and Myocene integrations, which feed into the platform's existing " +
+          'screening data.'
       }
     ],
     technologies: [
@@ -89,12 +85,8 @@ export const roles: Role[] = [
       'GraphQL',
       'PostGraphile',
       'PostgreSQL',
-      'Row-level security',
-      'Playwright',
-      'pgTAP',
       'OAuth',
       'Webhooks',
-      'DigitalOcean',
       'Claude Code'
     ]
   },
@@ -108,25 +100,26 @@ export const roles: Role[] = [
       {
         title: 'PauerView',
         text:
-          'Sole engineer on a Meta Quest app that streams 360° video from Insta360 and GoPro cameras ' +
-          'over BLE and Wi-Fi with no PC, which meant working out the BLE communication and the ' +
-          "cameras' proprietary file formats."
+          'Sole engineer on an app on the Meta Quest Store that streams 360° video from Insta360 and ' +
+          'GoPro cameras over BLE and Wi-Fi with no PC.'
       },
       {
-        title: 'VR training',
-        text: 'Built multiplayer VR training simulations in Unity (C#) for enterprise clients.'
-      },
-      {
-        title: 'Legacy modernisation',
-        text: 'Modernised legacy systems with resolution detection and scaling for 4K+ displays.'
-      },
-      {
-        title: 'Web products',
+        title: 'VR simulation',
         text:
-          'Built full-stack screens for EventR (NestJS microservices, React webview app) and React ' +
-          'features for other client products.'
+          'Built a two-person multiplayer VR simulation of a vehicle start-up sequence in Unity (C#) for ' +
+          'an enterprise client, with both users in headsets in the same shared environment.'
+      },
+      {
+        title: 'EventR',
+        text: "Built pages and their backend for EventR (NestJS, React) from designers' layouts."
+      },
+      {
+        title: 'Client interfaces',
+        text:
+          "Built the interface for a pool heat pump, and updated a client's software, originally limited " +
+          'to two 720p monitors, to scale to any monitor size.'
       }
     ],
-    technologies: ['Unity', 'C#', 'VR', 'BLE', 'React', 'TypeScript', 'NestJS', 'Microservices']
+    technologies: ['Unity', 'C#', 'VR', 'BLE', 'React', 'TypeScript', 'NestJS']
   }
 ];
